@@ -1,0 +1,12 @@
+sigma(M_tot = 7.1e+10) = 3.09  (main text: 3.1)
+  M = 1.0e+09: dln sigma^2/dln M = -0.180, n_eff = -2.46
+  M = 1.0e+10: dln sigma^2/dln M = -0.207, n_eff = -2.38
+  M = 7.1e+10: dln sigma^2/dln M = -0.235, n_eff = -2.29
+  M = 1.0e+12: dln sigma^2/dln M = -0.283, n_eff = -2.15
+Conditional mean profile E[delta_M | delta_M0]/delta_M0 around the seed centre, local slope beta:
+  M_0 = 0.01 M_tot: M/M_tot=0.1: 0.729 (beta 0.18), M/M_tot=0.2: 0.643 (beta 0.19), M/M_tot=0.5: 0.536 (beta 0.21), M/M_tot=1.0: 0.462 (beta 0.21)
+    mean beta over 0.1-1 M_tot = 0.20; with the halting rule M ~ R^1.88, v_c ~ R^0.44
+  M_0 = 0.05 M_tot: M/M_tot=0.1: 0.922 (beta 0.15), M/M_tot=0.2: 0.831 (beta 0.16), M/M_tot=0.5: 0.705 (beta 0.19), M/M_tot=1.0: 0.613 (beta 0.20)
+    mean beta over 0.1-1 M_tot = 0.18; with the halting rule M ~ R^1.96, v_c ~ R^0.48
+Common-energy seed of the model: beta = 2/3 at every radius, M ~ R, flat curve.
+Core size as an output: v/r_c of galaxies still growing today = 13.2; with cores 3x smaller at every epoch 39.5, above the observed median 28.7, so no end of growth up to today would match it.

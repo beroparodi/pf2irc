@@ -75,10 +75,10 @@ footer code{font-family:var(--mono);font-size:12px}
 <div class="wrap">
 <header>
   <h1>Grow a Dwarf Galaxy</h1>
-  <p>Set the flat speed <i>v</i>, the spin λ, the redshift at which growth ends and the profile exponent <i>n</i>. The model of <em>From a primordial fluctuation to an idealised rotation curve</em> returns the core at every epoch in four explicit steps and draws the idealised rotation curve today. Pick any of the 79 SPARC dwarfs of the paper and try to grow it; the list shows each galaxy’s best-fitting <i>n</i> (marked ~ where the fit does not constrain it) and where growth must end (z<sub>acc</sub>) at median spin. With <i>n</i> = 2 this is the paper’s P18 profile with a flat core; <i>n</i> &lt; 2 gives an inner cusp, ρ ∝ R<sup>α</sup> with slope α = n − 2 (−1 is the NFW cusp), shown in the density panel.</p>
+  <p>Set the flat speed <i>v</i>, the spin λ, the redshift at which growth ends and the profile exponent <i>n</i>. The model of the paper <em>Growing a dwarf galaxy analytically: from a primordial fluctuation to its rotation curve</em> returns the core at every epoch in four explicit steps and draws the idealized rotation curve today. Pick any of the 79 SPARC dwarfs of the paper and try to grow it; the list shows each galaxy’s best-fitting <i>n</i> (marked ~ where the fit does not constrain it) and where growth must end (z<sub>acc</sub>) at median spin. With <i>n</i> = 2 this is the paper’s P18 profile with a flat core; <i>n</i> &lt; 2 gives an inner cusp, ρ ∝ R<sup>α</sup> with slope α = n − 2 (−1 is the NFW cusp), shown in the density panel.</p>
   <p class="eq">ρ(R) = v²/(4πGR²) · [1+(x−1)e<sup>−x</sup>]<sup>n</sup>,&nbsp; x = R/r<sub>c</sub>,&nbsp; r<sub>c</sub> = R<sub>b</sub>/y,&nbsp; c ln y + A y = c(1−3λ²−ε) − C<sub>E</sub></p>
   <nav class="links" aria-label="Paper, code and citation">
-    <span>Paper: B. R. Parodi, A&amp;A (submitted)</span>
+    <span>Paper: B. R. Parodi, Phys. Rev. D (submitted)</span>
     <a href="https://github.com/beroparodi/pf2irc" target="_blank" rel="noopener">Code and data on GitHub</a>
     <a href="https://github.com/beroparodi/pf2irc/blob/main/CITATION.cff" target="_blank" rel="noopener">How to cite</a>
   </nav>
@@ -104,7 +104,7 @@ footer code{font-family:var(--mono);font-size:12px}
     <div id="score" class="score" aria-live="polite"></div>
     <p class="hint" id="obs"></p>
     <p class="hint">The galaxy’s fitted v and r<sub>c</sub> follow the chosen n. z<sub>acc</sub> in the list is for λ = 0.035, ε = 0 and the current n. “Solve” finds the redshift at which growth must end, for the current λ and ε, to give the galaxy’s fitted core. ~ before n: not constrained (error above 1 or at a bound of the fit); the paper uses the 49 constrained values.</p>
-    <p class="hint">Read z<sub>acc</sub> with care: the assumed spin, a spin term not stored in the core, a profile with n = 1.76, or a core that keeps growing after growth ends move the median epoch within z ≈ 0.3–1.1, and the predicted spin dependence of the core is not seen in the data (paper, Sects. 6.4 and 6.5).</p>
+    <p class="hint">Read z<sub>acc</sub> with care: the assumed spin, a spin term not stored in the core, a profile with n = 1.76, or a core that keeps growing after growth ends move the median epoch within z ≈ 0.3–1.1, and the predicted spin dependence of the core is not seen in the data (paper, Secs. VI C and VI D).</p>
   </section>
   <div class="plots">
     <figure>
@@ -239,7 +239,7 @@ function drawClock(g,r){
   $('clocktxt').innerHTML=`<p class="hand m"><b>Model</b> (sliders): growth ends at t = ${f1(ta)} Gyr, z = ${f2(S.z)}; v/r<sub>c</sub> = ${f1(vrA)} km s⁻¹ kpc⁻¹ then${Math.abs(S.eps)>1e-9?`, ${f1(vrT)} today (ε)`:''}</p>`+
     `<p class="hand o"><b>${g.name}</b>: v/r<sub>c</sub> = ${f1(g.v/g.rc)} → growth ${gtxt}</p>`+
     `<p class="hand p"><b>79 dwarfs</b> (λ = 0.035, ε = 0): median z = ${f2(z50)}, 16–84 %: z = ${f2(Math.max(z16,0))}–${z84>15?'>15':f2(z84)}</p>`+
-    `<p class="note">During growth the core gradient v/r<sub>c</sub> falls nearly like 1/t and is the same for every v (paper, Sect. 6.4). When growth ends the core stops growing and v/r<sub>c</sub> keeps its value: a clock that stopped. The face shows v/r<sub>c</sub> at the end of growth for the current λ; the galaxy hand reads the galaxy’s fitted v/r<sub>c</sub> for the current λ, ε and n. A playful gadget, not a Swiss clock: a single reading carries the uncertainties of the paper’s Sect. 6.4 (the unknown spin, the modelling choices).</p>`;
+    `<p class="note">During growth the core gradient v/r<sub>c</sub> falls nearly like 1/t and is the same for every v (paper, Sec. V A). When growth ends the core stops growing and v/r<sub>c</sub> keeps its value, unless feedback after growth (ε) keeps enlarging the core; then the clock runs on slowly (dashed). The face shows v/r<sub>c</sub> at the end of growth for the current λ; the galaxy hand reads the galaxy’s fitted v/r<sub>c</sub> for the current λ, ε and n. A playful gadget, not a Swiss clock: a single reading carries the uncertainties of the paper’s Sec. VI C and Table II (the unknown spin, the modeling choices).</p>`;
   c.setAttribute('aria-label',`Clock dial. Model: growth ends at ${f1(ta)} Gyr (z ${f2(S.z)}). ${g.name}: ${gtxt}. Median of the 79 dwarfs: z ${f2(z50)}.`);
 }
 function draw(){
@@ -294,7 +294,7 @@ function draw(){
   }
   const vr=S.v/r.rc,core2=Math.abs(S.n-2)<0.005,rho=vr*vr/(Math.PI*G)/1e9;
   const items=[['Core today r_c',r.rc.toFixed(2)+' kpc'],['Fitted r_c',g.rc.toFixed(2)+' ± '+g.erc.toFixed(2)],['v / r_c',vr.toFixed(1)+' km/s/kpc'],
-    core2?['Central density ρ(0)',rho.toFixed(3)+' M☉/pc³']:(S.n<2?['Centre','cusp ρ ∝ R^'+(S.n-2).toFixed(2)]:['Centre','ρ → 0 (hollow)']),
+    core2?['Central density ρ(0)',rho.toFixed(3)+' M☉/pc³']:(S.n<2?['Center','cusp ρ ∝ R^'+(S.n-2).toFixed(2)]:['Center','ρ → 0 (hollow)']),
     ['Mass excess c(n)',PR.c.toFixed(3)],['Seed mass',(r.M/1e10).toFixed(2)+'×10¹⁰ M☉'],['Front R_b',r.acc.Rb.toFixed(1)+' kpc'],['y = R_b / r_c',r.ye.toFixed(1)]];
   $('read').innerHTML=items.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
   let chi=0,n=0;for(const [R,V,E] of g.pts){const m=irc(S.v,r.rc,R);chi+=((V-m)/Math.max(E,1))**2;n++;}chi/=n;

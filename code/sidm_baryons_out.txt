@@ -1,0 +1,7 @@
+Predicted v/r_c for each of the 79 dwarfs (P18 fit of the model curve at the observed radii, v matched):
+  CDM           N=72: median v/r_c  47.1 (observed 28.7); scatter of log(pred/obs) 0.23 dex; r(pred, obs) = +0.66; slope b = 1.16 (observed 0.95 +- 0.19); r(log v/r_c, mu0) = -0.50 (p = 9e-06; observed -0.60)
+                dark matter alone (baryons subtracted from the model): r(log v/r_c, mu0) = +0.02 (p = 9e-01); observed -0.53 for disc 0.5 (compactness_check_out.txt)
+  SIDM 1 cm2/g  N=74: median v/r_c  32.6 (observed 28.7); scatter of log(pred/obs) 0.24 dex; r(pred, obs) = +0.61; slope b = 1.28 (observed 0.95 +- 0.19); r(log v/r_c, mu0) = -0.55 (p = 4e-07; observed -0.60)
+                dark matter alone (baryons subtracted from the model): r(log v/r_c, mu0) = +0.11 (p = 3e-01); observed -0.53 for disc 0.5 (compactness_check_out.txt)
+  SIDM 3 cm2/g  N=70: median v/r_c  28.4 (observed 28.7); scatter of log(pred/obs) 0.22 dex; r(pred, obs) = +0.62; slope b = 1.33 (observed 0.95 +- 0.19); r(log v/r_c, mu0) = -0.49 (p = 2e-05; observed -0.60)
+                dark matter alone (baryons subtracted from the model): r(log v/r_c, mu0) = +0.07 (p = 6e-01); observed -0.53 for disc 0.5 (compactness_check_out.txt)

@@ -1,0 +1,38 @@
+Haloes fitted with the P18 curve (dark matter only). b: slope of log r_c on log v at z = 0 over the halo range;
+v/r_c at v = 73 km/s (the sample median) by interpolation; the SPARC dwarfs give b = 0.95 +- 0.19, median 28.7.
+  CDM (NFW)       b = 1.40; v/r_c(73) =  31.8 km/s/kpc; r_c(73) = 2.29 kpc; tau = 0.000-0.000; fit rms 3.2% of V
+  SIDM 1 cm2/g    b = 1.43; v/r_c(73) =  25.6 km/s/kpc; r_c(73) = 2.85 kpc; tau = 0.010-0.015; fit rms 0.8% of V
+  SIDM 3 cm2/g    b = 1.43; v/r_c(73) =  21.9 km/s/kpc; r_c(73) = 3.34 kpc; tau = 0.031-0.045; fit rms 0.6% of V
+  SIDM 10 cm2/g   b = 1.41; v/r_c(73) =  19.3 km/s/kpc; r_c(73) = 3.79 kpc; tau = 0.104-0.151; fit rms 0.7% of V
+  SIDM v-dep.     b = 1.14; v/r_c(73) =  24.0 km/s/kpc; r_c(73) = 3.04 kpc; tau = 0.001-0.388; fit rms 2.5% of V
+
+Clock: v/r_c at fixed P18 v = 73 km/s for haloes seen at redshift z (age 0.75 t(z)), against our model
+(galaxies still growing at z, median spin, nominal choices; recipe.grow).
+  z:                   0     0.5       1       2       3       6
+  our model         13.2    24.5    40.8    81.6   129.5   306.0
+  CDM (NFW)         31.8    31.3    32.1    36.9    43.9    63.6   (z=2/z=0: 1.16; ours 6.20)
+  SIDM 1 cm2/g      25.6    26.7    28.3    33.3    39.7    57.5   (z=2/z=0: 1.30; ours 6.20)
+  SIDM 3 cm2/g      21.9    23.1    24.8    29.5    35.3    51.3   (z=2/z=0: 1.35; ours 6.20)
+  SIDM 10 cm2/g     19.3    19.6    20.9    24.9    29.8    43.3   (z=2/z=0: 1.29; ours 6.20)
+  SIDM v-dep.       24.0    25.3    27.0    32.1    38.3    55.5   (z=2/z=0: 1.33; ours 6.20)
+
+Sensitivity to the assumed halo age (SIDM 3 cm2/g, v/r_c at 73 km/s):
+  age = 0.50 t(z):     23.2    24.4    26.2    31.1    37.1    53.8
+  age = 0.75 t(z):     21.9    23.1    24.8    29.5    35.3    51.3
+  age = 0.90 t(z):     21.3    22.5    24.1    28.8    34.5    50.1
+
+Sensitivity to the fitted radial range (0.05-0.5 r_max instead of 0.05-1), v/r_c at 73 km/s:
+  CDM (NFW)         35.3    34.8    35.9    41.5    49.6    73.0
+  SIDM 1 cm2/g      26.1    27.7    29.7    35.4    42.5    62.1
+  SIDM 3 cm2/g      21.7    23.2    25.1    30.3    36.4    53.2
+
+Massive discs (v = 150 km/s): v/r_c against z
+  our model         13.2    24.5    40.8    81.6   129.5   306.0
+  CDM (NFW)         23.9    24.6    26.4    32.7    41.5    72.0
+  SIDM 1 cm2/g      18.9    20.4    22.5    28.2    35.5    59.0
+  SIDM 3 cm2/g      16.1    17.5    19.4    24.5    30.7    50.7
+
+Velocity-dependent cross section evaluated at f V_max instead of V_max (Yang et al. average over a Maxwellian
+centred on 0.64 V_max): slope b at z = 0 and v/r_c at 73 km/s for z = 0 and 2
+  f = 1.00: b = 1.14; v/r_c(73) = 24.0 (z = 0), 32.0 (z = 2), ratio 1.33
+  f = 0.64: b = 1.55; v/r_c(73) = 19.8 (z = 0), 26.2 (z = 2), ratio 1.32

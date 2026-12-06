@@ -1,0 +1,6 @@
+CDM with feedback cores (coreNFW, Read et al. 2016) and each galaxy's baryons; P18 fit of the model curve at
+the observed radii, v matched. R_eff = 1.678 R_d: median 2.72 kpc. t_SF = 13.5 Gyr.
+  full core (n=1, eta=1.5)     N=71: median v/r_c  25.4 (observed 28.7); 16-84%: 16.4-38.2; scatter of log(pred/obs) 0.22 dex; r(pred, obs) = +0.62; slope b = 1.21 (observed 0.95 +- 0.19); r(log v/r_c, mu0) = -0.67 (p = 2e-10; observed -0.60)
+                               dark matter alone: r(log v/r_c, mu0) = -0.40 (p = 5e-04); median n = 1.00 (1.00-1.00); median core r_c = 3.98 kpc; median R_eff/R200 = 0.0354
+  Read+16 (eta=1.75, n(t_SF))  N=72: median v/r_c  26.8 (observed 28.7); 16-84%: 18.8-39.2; scatter of log(pred/obs) 0.22 dex; r(pred, obs) = +0.65; slope b = 1.05 (observed 0.95 +- 0.19); r(log v/r_c, mu0) = -0.65 (p = 9e-10; observed -0.60)
+                               dark matter alone: r(log v/r_c, mu0) = -0.38 (p = 1e-03); median n = 0.66 (0.48-0.85); median core r_c = 4.77 kpc; median R_eff/R200 = 0.0335
