@@ -37,3 +37,14 @@ V_opt bin 112.5 km/s (103.9-126.3): 5 of our galaxies, median R_opt/r_c = 3.37
    1.710         1.013 +- 0.016          1.016        0.963 (3)
    1.855         1.065 +- 0.056          1.016        0.984 (2)
 
+Deviation V_obs/V_IRC - 1 of the 964 points against x = R/r_c
+   x =  0.0- 0.5   N = 169   median +0.014   mean +0.060
+   x =  0.5- 1.0   N = 185   median -0.003   mean -0.002
+   x =  1.0- 2.0   N = 244   median +0.001   mean +0.003
+   x =  2.0- 3.0   N = 145   median -0.005   mean -0.003
+   x =  3.0- 4.0   N =  85   median -0.010   mean -0.012
+   x =  4.0- 5.0   N =  47   median +0.004   mean +0.005
+   x =  5.0- 7.0   N =  40   median +0.003   mean +0.004
+   x =  7.0-10.0   N =  22   median +0.017   mean +0.011
+   x = 10.0-20.0   N =  23   median -0.001   mean +0.008
+   largest |median| for x = 0.5-20 (bins above): 0.017

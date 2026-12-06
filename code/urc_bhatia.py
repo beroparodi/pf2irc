@@ -11,6 +11,7 @@ table (parodi2018_B1.csv, same order), normalized at R_opt, evaluated at the rad
 binned like theirs. Bins use the observed V_opt (the SPARC curve interpolated at R_opt; galaxies whose curve does
 not reach R_opt are skipped). Also the observed curves of our galaxies, where they reach the radius.
 Reported per bin: number of galaxies, median R_opt/r_c, and the medians of V(r R_opt)/V_opt.
+Last: the deviation V_obs/V_IRC - 1 of all 964 points of the 79 dwarfs in bins of x = R/r_c (no trend = one shape).
 """
 import csv, os, numpy as np
 
@@ -52,5 +53,19 @@ for mean, (lo, hi, pts) in BH.items():
         out.append("   %.3f         %.3f +- %.3f          %.3f        %s (%d)"
                    % (r, vb, sb, irc, ("%.3f" % np.median(ob)) if ob else "  -  ", len(ob)))
     out.append("")
+# deviation from the IRC against radius, all 79 dwarfs
+X, D = [], []
+for f in F:
+    v, rc = float(f["v"]), float(f["rc"])
+    d = np.loadtxt(os.path.join(SP, "rotmod", f["name"] + "_rotmod.dat"), ndmin=2)
+    X += list(d[:, 0]/rc); D += list(d[:, 1]/vc(v, rc, d[:, 0]) - 1)
+X, D = np.array(X), np.array(D)
+out.append("Deviation V_obs/V_IRC - 1 of the %d points against x = R/r_c" % len(X))
+for a, b in ((0, 0.5), (0.5, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 7), (7, 10), (10, 20)):
+    k = (X >= a) & (X < b)
+    out.append("   x = %4.1f-%4.1f   N = %3d   median %+.3f   mean %+.3f" % (a, b, k.sum(), np.median(D[k]), D[k].mean()))
+k = (X >= 0.5) & (X < 20)
+out.append("   largest |median| for x = 0.5-20 (bins above): %.3f" % max(abs(np.median(D[(X >= a) & (X < b)]))
+           for a, b in ((0.5, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 7), (7, 10), (10, 20))))
 open("urc_bhatia_out.txt", "w").write("\n".join(out) + "\n")
 print("\n".join(out))
