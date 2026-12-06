@@ -1,0 +1,2 @@
+Last measured radius of the SPARC curves of the 44 dwarfs with v = 55-95 km/s (Fig. 7, gray band and tick):
+median 7.8 kpc, 16-84% 4.4-12.5 kpc, farthest 22.9 kpc

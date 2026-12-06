@@ -57,7 +57,7 @@ All halos are fitted with the P18 profile exactly as the data (Sec. VII A).
 | `corenfw_baryons.py` | CDM with feedback cores (coreNFW of Read et al. 2016) around each galaxy's own baryons (Sec. VII B; Table IV); outputs `corenfw_baryons_out.txt`, `corenfw_baryons_pred.csv` |
 | `corenfw_track.py` | coreNFW halos without baryons seen at redshift *z* (Sec. VII C; brown line and band of Fig. 6); output `corenfw_track_out.txt`; run `corenfw_baryons.py` first |
 | `outer_curve.py` | where the flat curve ends: our model against CDM and SIDM halos of the same inner *v* (Sec. VII E); output `outer_curve_out.txt` |
-| `fig_sidm.py` | Figs. 6 and 7 (`fig_sidm.png`, `fig_outer.png`); writes the published lower limits on *v*/*r*<sub>c</sub> at *z* ≳ 1 (Sec. VII D) to `fig_sidm_limits_out.txt`; needs the outputs of `sidm_baryons.py` and `corenfw_baryons.py` |
+| `fig_sidm.py` | Figs. 6 and 7 (`fig_sidm.png`, `fig_outer.png`); writes the published lower limits on *v*/*r*<sub>c</sub> at *z* ≳ 1 (Sec. VII D) to `fig_sidm_limits_out.txt` and the radii reached by the SPARC curves of the dwarfs with *v* = 55–95 km/s (gray band of Fig. 7) to `fig_outer_out.txt`; needs the outputs of `sidm_baryons.py` and `corenfw_baryons.py` |
 
 ## Supplementary notes (`notes/`)
 
