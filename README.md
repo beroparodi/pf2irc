@@ -36,6 +36,7 @@ Run the scripts from the `code/` folder with Python 3 (numpy, scipy, matplotlib)
 | `checks_sec6to8.py` | further numbers not printed by `make_figures.py`: the epoch for other spins and calibrations (Sec. VI C), *y* and the epoch for *n* = 1.76 (SM Sec. S7), the pericenter of a shell falling into the settled galaxy (SM Sec. S8), the mass excess and central surface density implied by the radial acceleration relation (Sec. VI B, SM Sec. S10) |
 | `lensing_check.py` | circular speed of the excess mass beyond the accretion front, and the front today, for comparison with stacked weak lensing (Secs. VII E, IX); output `lensing_check_out.txt` |
 | `outer_resid.py` | stacked outer residuals of P18 and the pseudo-isothermal sphere (SM Sec. S1); output `outer_resid_out.txt` |
+| `urc_bhatia.py` | the extended URC of Bhatia et al. (2026; coadded SPARC curves in units of *R*<sub>opt</sub> = 3.2 *R*<sub>d</sub>, out to about 1.85 *R*<sub>opt</sub>) against the IRC of our dwarfs, binned like theirs by *V*<sub>opt</sub> (Sec. VI A); output `urc_bhatia_out.txt` |
 | `fit_exponent.py` | fits the generalized profile with *v*, *r*<sub>c</sub> and *n* free (SM Sec. S7); outputs `fit_exponent_out.txt`, `fit_exponent_results.csv` |
 | `n_vflat.py` | the free exponent *n* with *v* tied to an independent flat speed (SM Sec. S7, Table S2); outputs `n_vflat_out.txt`, `n_vflat_results.csv` |
 | `fig_nfree.py`, `fig_ddo161.py`, `fig_alpha.py` | Figs. S2, S3 and S4 |
