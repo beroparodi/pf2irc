@@ -12,7 +12,7 @@ written to fig_sidm_limits_out.txt.
 Right: circular speed in units of v against radius for v = 73 km/s: our model (inner curve P18 for growth ended at
 z = 0.6; flat to the front; beyond it the two bounds of outer_curve.py) and the CDM/SIDM halo of the same inner v
 (NFW outside the SIDM core; the SIDM 3 cm^2/g curve inside). Gray band: radii reached by the SPARC curves of our
-dwarfs with v = 55-95 km/s (up to the 84th percentile of their last radius; tick: the farthest), written to
+dwarfs with v = 55-95 km/s (up to the 84th percentile of their last radius; ticks: each galaxy's last radius), written to
 fig_outer_out.txt. Palette checked with the dataviz validator, except
 the brown of the feedback cores (#9a6a2f), added later and told apart by its long dashes and band.
 """
@@ -116,10 +116,11 @@ for f_ in csv.DictReader(open(os.path.join("sparc_data", "sparc79_fits.csv"))):
         RL.append(np.loadtxt(os.path.join("sparc_data", "rotmod", f_["name"] + "_rotmod.dat"), ndmin=2)[:, 0].max())
 RL = np.array(RL); RLmed, RL16, RL84 = np.percentile(RL, [50, 16, 84])
 b.axvspan(0.3, RL84, color="0.93", lw=0, zorder=0)
-b.plot([RL.max()]*2, [0, 0.06], color="0.55", lw=0.9)
+for r_ in RL:                                    # one tick per galaxy: its last measured radius
+    b.plot([r_, r_], [0, 0.045], color="0.45", lw=0.6)
 b.text(0.36, 1.18, "observed", fontsize=6.5, color="0.35", ha="left", va="top")
 open("fig_outer_out.txt", "w").write(
-    "Last measured radius of the SPARC curves of the %d dwarfs with v = 55-95 km/s (Fig. 7, gray band and tick):\n"
+    "Last measured radius of the SPARC curves of the %d dwarfs with v = 55-95 km/s (Fig. 7, gray band and ticks):\n"
     "median %.1f kpc, 16-84%% %.1f-%.1f kpc, farthest %.1f kpc\n" % (len(RL), RLmed, RL16, RL84, RL.max()))
 b.axvline(Rb6, color="0.75", lw=0.7, ls=":"); b.axvline(Rb0, color="0.75", lw=0.7, ls=":")
 b.text(Rb6*0.93, 1.18, "front at $z=0.6$", fontsize=6.5, color="0.35", ha="right", va="top")
