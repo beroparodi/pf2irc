@@ -539,6 +539,14 @@ a.plot(tsE, RE, c=C1, lw=2.2, label=r"edge of the seed $R_e(t)$")
 a.plot([TACC, 13.5], [RBF, RBF], c=C1, lw=2.2)
 a.plot(tta3, Rta3, c=C5, lw=2, ls="--", label=r"turnaround radius $R_{\rm ta}(t)$")
 a.plot(tt3, Rb3, c=C2, lw=2.2, label=r"accretion front $R_b(t)$")
+# after t_acc the core is frozen, but matter from beyond the seed can keep extending the front (Sec. VII E):
+# the self-similar front with its Lambda lag, R_b ~ t/(1 + c_L l0(t)), scaled to R_b(t_acc)
+_cL, _Kx = 9.640, 1 + 1.5*np.pi
+_fr = lambda t: t/(1 + _cL*LAM3*(t/GYR)**2/_Kx**2)
+_tC = np.linspace(TACC, 13.5, 100)
+a.plot(_tC, RBF*_fr(_tC)/_fr(TACC), c=C2, lw=1.3, ls="--")
+a.text(13.3, RBF*_fr(13.3)/_fr(TACC)+5, "later accretion", fontsize=7.5, color=C2, ha="right", va="bottom")
+report(f"Fig. 1: front with later accretion from beyond the seed: {RBF*_fr(13.47)/_fr(TACC):.0f} kpc today (seed alone: {RBF:.1f} kpc)")
 a.plot([tta_e], [Rta(MTOT)], "o", c=C5, ms=5); a.plot([TACC], [RBF], "o", c=C2, ms=5)
 a.annotate("edge turns around", (tta_e, Rta(MTOT)), (tta_e+0.6, Rta(MTOT)+16), fontsize=8, color=C5, ha="left",
            arrowprops=dict(arrowstyle="-", color=C5, lw=0.6))
@@ -1320,8 +1328,10 @@ report("v/r_c vs v (all fitted SPARC galaxies): " + "; ".join(
 # dissipationless settling (mean radius R_b/e for M ~ R). Radiated energy ~ kappa v^2 per unit baryon mass,
 # kappa = ln(R_b/(e R_d)); in units of the binding energy (1/2) v^2 M_tot: eps_diss = -2 kappa M_bar/M_tot.
 # M_bar: stars (Upsilon_3.6 = 0.5) + gas enclosed at the last point (from V_gas; a lower bound).
-# M_tot = (v^2/G) R_b (1+1/4y), R_b = y r_c with y for median spin and growth ending at z = 0.8.
-_Rb8, _rc8 = _explicit(t_of_z(0.8), LAMSPIN); _y8 = _Rb8/_rc8
+# M_tot = (v^2/G) R_b (1+1/4y), R_b = y r_c with y for median spin and growth ending at the median clock
+# reading z = 0.64 (Sec. VI C; Table III).
+ZREAD = 0.64
+_Rb8, _rc8 = _explicit(t_of_z(ZREAD), LAMSPIN); _y8 = _Rb8/_rc8
 _Ms, _Mg = [], []
 for g, b in zip(SPF, B1):
     _Ms.append(0.5*10**(-0.4*(float(b["M36"])-3.24)))
@@ -1335,7 +1345,7 @@ _ed = -2*_kap*_fb                                   # dissipation
 _ef = 2*(710/_vv)**2*_Ms/_Mt                    # feedback per unit coupling f_c (1e51 erg per 100 Msun of stars)
 _pc = lambda a: np.percentile(a, [16, 50, 84])
 _Alim = np.exp(-1-4*(0.25-CE-0.75*LAMSPIN**2))/4
-report(f"Dissipation (y={_y8:.1f}, z_end=0.8): M_bar/M_tot 16/50/84 = {_pc(_fb).round(4)}; kappa = {_pc(_kap).round(2)}; "
+report(f"Dissipation (y={_y8:.1f}, z_end={ZREAD}): M_bar/M_tot 16/50/84 = {_pc(_fb).round(4)}; kappa = {_pc(_kap).round(2)}; "
        f"eps_diss = {_pc(_ed).round(3)}; eps_diss/(3 lam^2) median = {np.median(-_ed)/(3*LAMSPIN**2):.0f}")
 report(f"  feedback per unit f_c: eps_fb = {_pc(_ef).round(3)}; coupling for balance f_c = {_pc(-_ed/_ef).round(3)}; "
        f"slopes vs v: |eps_diss| {np.polyfit(np.log10(_vv), np.log10(-_ed), 1)[0]:+.2f}, eps_fb/f_c {np.polyfit(np.log10(_vv), np.log10(_ef), 1)[0]:+.2f}")
@@ -1343,8 +1353,8 @@ report(f"  core equation solvable for A<0 only if |A| <= e^(-1-4B)/4 = {_Alim:.2
 
 # ---- "growing" individual galaxies (Fig. 3) and the clock (Fig. 6): fig_grow.py, which uses recipe.py (Sect. 5.3)
 # and y_band.py (Table 1); its printed lines are copied into results.txt
-import runpy as _rp, io as _io, contextlib as _cl
-with _cl.redirect_stdout(_io.StringIO()): _rp.run_path("fig_grow.py", run_name="__main__")
+import runpy as _rp, io as _io, contextlib as _ctx
+with _ctx.redirect_stdout(_io.StringIO()): _rp.run_path("fig_grow.py", run_name="__main__")
 for _l in open("fig_grow_out.txt").read().splitlines(): report(_l)
 
 # ---- resolution and distance (referee point): does r_c depend on distance or on the innermost radius at fixed v?
@@ -1415,5 +1425,9 @@ report(f"  free-c fits: observed curves median c {np.median(_co[:,0]):+.2f}, med
        f"RAR curves median c {np.median(_cr[:,0]):+.2f}, median error {np.nanmedian(_cr[:,1]):.1f}")
 _cS = np.polyfit(np.log10(_AA("v")), np.log10(_AA("v")**2/(np.pi*G*_AA("rc"))/1e6), 1)
 report(f"  Sigma(v) from LSQ line at v = 40, 73, 130 km/s: " + ", ".join(f"{10**np.polyval(_cS, np.log10(x_)):.0f}" for x_ in (40, 73, 130)))
+# ---- compactness (Sec. VI D): compactness_check.py writes compactness_check_out.txt; its total-matter lines are copied here
+with _ctx.redirect_stdout(_io.StringIO()): _rp.run_path("compactness_check.py", run_name="__main__")
+report("Compactness (Sec. VI D; compactness_check.py, full output in compactness_check_out.txt):")
+for _l in open("compactness_check_out.txt").read().splitlines()[1:4]: report("  " + _l.strip())
 with open("results.txt", "w") as fh: fh.write("\n".join(out)+"\n")
 print("done")

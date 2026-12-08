@@ -1,0 +1,7 @@
+D(today) = 0.7790 (growth suppressed by Lambda)
+z =  1100: whole seed   0.24%, inner tenth   1.12%, inner hundredth    5.2%
+z =   100: whole seed   2.63%, inner tenth  12.21%, inner hundredth   56.7%
+z =    30: whole seed   8.57%, inner tenth  39.79%, inner hundredth  184.7%
+z =    10: whole seed  24.15%, inner tenth 112.09%, inner hundredth  520.3%
+top-hat formula at recombination (t = 4.65e+05 yr, eta = 0.1264): <delta> = 0.24% (3 eta^2/20 = 0.24%)
+comoving radius of the seed 746 kpc (diameter 1.49 Mpc); physical radius at z = 1100: 0.68 kpc

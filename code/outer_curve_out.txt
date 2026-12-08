@@ -1,14 +1,17 @@
 v_c(R)/v, with v the P18 speed fitted to the inner curve; R in kpc
-  model                                    10     20     50    100    150    200    300
+  model                                                 10     20     50    100    150    200    300   1000
 v = 50 km/s:
-  ours, accretion until today (R_b = 101)     1.00   1.00   1.00   1.00   0.85   0.76   0.67
-  ours, growth ended at z = 0.6 (R_b =  65)    1.00   1.00   1.00   0.81   0.66   0.57   0.47
-  CDM/SIDM NFW (V200 =  41, r_s =  4.9)      1.04   1.01   0.86   0.72   0.64   0.58   0.51
+  ours, seed used up at z = 0.6, later LCDM infall    1.00   1.00   1.00   0.93   0.78   0.70   0.61   0.48
+  ours, nothing after the seed (R_b =  65)     1.00   1.00   1.00   0.81   0.66   0.57   0.47   0.26
+  ours, seed's energy until today (R_b = 101)    1.00   1.00   1.00   1.00   0.85   0.76   0.67   0.56
+  CDM/SIDM NFW (V200 =  41, r_s =  4.9)      1.04   1.01   0.86   0.72   0.64   0.58   0.51   0.33
 v = 73 km/s:
-  ours, accretion until today (R_b = 148)     1.00   1.00   1.00   1.00   0.99   0.88   0.75
-  ours, growth ended at z = 0.6 (R_b =  95)    1.00   1.00   1.00   0.98   0.80   0.69   0.56
-  CDM/SIDM NFW (V200 =  62, r_s =  8.3)      1.01   1.04   0.95   0.83   0.75   0.69   0.61
+  ours, seed used up at z = 0.6, later LCDM infall    1.00   1.00   1.00   0.99   0.92   0.81   0.69   0.50
+  ours, nothing after the seed (R_b =  95)     1.00   1.00   1.00   0.98   0.80   0.69   0.56   0.31
+  ours, seed's energy until today (R_b = 148)    1.00   1.00   1.00   1.00   0.99   0.88   0.75   0.58
+  CDM/SIDM NFW (V200 =  62, r_s =  8.3)      1.01   1.04   0.95   0.83   0.75   0.69   0.61   0.40
 v = 100 km/s:
-  ours, accretion until today (R_b = 202)     1.00   1.00   1.00   1.00   1.00   1.00   0.85
-  ours, growth ended at z = 0.6 (R_b = 131)    1.00   1.00   1.00   1.00   0.93   0.81   0.66
-  CDM/SIDM NFW (V200 =  87, r_s = 12.8)      0.95   1.03   1.01   0.91   0.84   0.78   0.69
+  ours, seed used up at z = 0.6, later LCDM infall    1.00   1.00   1.00   1.00   0.98   0.93   0.78   0.53
+  ours, nothing after the seed (R_b = 131)     1.00   1.00   1.00   1.00   0.93   0.81   0.66   0.36
+  ours, seed's energy until today (R_b = 202)    1.00   1.00   1.00   1.00   1.00   1.00   0.85   0.60
+  CDM/SIDM NFW (V200 =  87, r_s = 12.8)      0.95   1.03   1.01   0.91   0.84   0.78   0.69   0.47

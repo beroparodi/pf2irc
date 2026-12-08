@@ -68,6 +68,7 @@ Larger scales (Planck background, H_global = 67.4 km/s/Mpc):
   2E/(H0 R_bg)^2=+0.20: delta_0=-0.241  H_loc=70.4  (linear 70.3)
   2E/(H0 R_bg)^2=+0.40: delta_0=-0.399  H_loc=72.6  (linear 72.2)
   H_loc = 73.0 needs delta_0 = -0.430 (linear theory -0.471); f = Om^0.55 = 0.530
+Fig. 1: front with later accretion from beyond the seed: 121 kpc today (seed alone: 83.6 kpc)
 Three radii at z=2: R_b=34.1, R_ta=123.8, R_e=163.9 kpc; edge turnaround t=4.60 Gyr, R_ta=173.4
 Early compact cores (Lambda = 0 formulas):
   fiducial seed: delta_lin,0 = 2.07, sigma(M_tot) = 3.09, nu = 0.67
@@ -174,25 +175,25 @@ OOS $T\le7$, no bulge, $v\le130$: N=29, v_med=98, rms=0.050, err_med=0.054, frac
 OOS $T\le7$, with bulge: N=32, v_med=220, rms=0.078, err_med=0.039, frac chi2r>2=0.28, held-out S_in/S_pred=1.16 rms 0.167 dex, v/r_c=361.4
 OOS matched v 40-130: defining N=61 r_c/v med 0.0353 (z_end 0.63); bulgeless T<=7 N=29 r_c/v med 0.0215 (z_end 1.16); ratio 1.64; Mann-Whitney p=2.3e-04; T<=7 slope r_c-v 0.93 +- 0.44; T of these: [0, 0, 0, 1, 0, 3, 10, 15]
 v/r_c vs v (all fitted SPARC galaxies): 20-60: N=20 median 31; 60-100: N=56 median 31; 100-150: N=32 median 43; 150-200: N=20 median 88; 200-400: N=22 median 239; Spearman all +0.59 (p=3e-15), dwarfs -0.02, slope dwarfs -0.02
-Dissipation (y=38.4, z_end=0.8): M_bar/M_tot 16/50/84 = [0.0052 0.0168 0.0409]; kappa = [1.94 2.63 3.28]; eps_diss = [-0.177 -0.085 -0.032]; eps_diss/(3 lam^2) median = 23
-  feedback per unit f_c: eps_fb = [0.24  0.648 4.007]; coupling for balance f_c = [0.027 0.098 0.26 ]; slopes vs v: |eps_diss| -0.55, eps_fb/f_c -2.54
+Dissipation (y=36.4, z_end=0.64): M_bar/M_tot 16/50/84 = [0.0055 0.0177 0.0432]; kappa = [1.89 2.57 3.22]; eps_diss = [-0.182 -0.088 -0.033]; eps_diss/(3 lam^2) median = 24
+  feedback per unit f_c: eps_fb = [0.254 0.684 4.226]; coupling for balance f_c = [0.026 0.095 0.256]; slopes vs v: |eps_diss| -0.54, eps_fb/f_c -2.54
   core equation solvable for A<0 only if |A| <= e^(-1-4B)/4 = 8.66e-04: net loss <= 3lam^2+0.00087 = 0.0045; y_max there = 289
 degeneracy: DDO154 growth ending at z=1.0 (r_c=1.20) plus eps rising linearly to 0.0079 gives r_c=1.89 today
 grown galaxies: DDO154 v=48.8 rc=1.89 v/rc=25.8 -> z_acc=0.545 (t=8.11 Gyr), reduced chi2 of IRC=0.41
 degeneracy: NGC2915 growth ending at z=2.0 (r_c=1.00) plus eps rising linearly to 0.0040 gives r_c=1.38 today
 grown galaxies: NGC2915 v=81.6 rc=1.38 v/rc=59.3 -> z_acc=1.480 (t=4.25 Gyr), reduced chi2 of IRC=0.25
-clock reading DDO154: v/r_c = 25.8 +- 1.9; median spin z = 0.55 (measurement error alone 0.48-0.61); spins 16-84 % with the error 0.35-1.01; choices of Table 1 0.12-1.12
-clock reading NGC2915: v/r_c = 59.3 +- 8.8; median spin z = 1.48 (measurement error alone 1.26-1.69); spins 16-84 % with the error 0.98-2.58; choices of Table 1 0.61-2.59
-clock reading: under each choice of Table 1, t_acc(DDO154)/t_acc(NGC2915) = 1.51-2.20
-clock: nominal law t_acc ~ (v/r_c)^-0.82 for 0 < z < 4; v/r_c for growth ending today 13.1 (choices of Table 1 8.4-21.1); dwarfs below the nominal value: 4
+clock reading DDO154: v/r_c = 25.8 +- 1.9; median spin z = 0.55 (measurement error alone 0.48-0.61); spins 16-84 % with the error 0.35-1.01; choices of Table II 0.12-1.12
+clock reading NGC2915: v/r_c = 59.3 +- 8.8; median spin z = 1.48 (measurement error alone 1.26-1.69); spins 16-84 % with the error 0.98-2.58; choices of Table II 0.61-2.59
+clock reading: under each choice of Table II, t_acc(DDO154)/t_acc(NGC2915) = 1.51-2.20
+clock: nominal law t_acc ~ (v/r_c)^-0.82 for 0 < z < 4; v/r_c for growth ending today 13.1 (choices of Table II 8.4-21.1); dwarfs below the nominal value: 4
 clock: local slopes (Sect. 6.4): z=6: dln y/dln t -0.01, lag +0.00, dln t/dln(v/r_c) -0.99; z=3: dln y/dln t -0.07, lag +0.01, dln t/dln(v/r_c) -0.94; z=2: dln y/dln t -0.15, lag +0.02, dln t/dln(v/r_c) -0.89; z=1: dln y/dln t -0.35, lag +0.07, dln t/dln(v/r_c) -0.78; z=0.64: dln y/dln t -0.46, lag +0.11, dln t/dln(v/r_c) -0.74; z=0.3: dln y/dln t -0.55, lag +0.19, dln t/dln(v/r_c) -0.74; z=0.0: dln y/dln t -0.56, lag +0.32, dln t/dln(v/r_c) -0.80
 growth with Lambda (Sect. 5.1): z=2: r_c ~ t^1.13, rho(0) ~ t^-2.25, cosmic mean ~ t^-2.06; z=1: r_c ~ t^1.28, rho(0) ~ t^-2.56, cosmic mean ~ t^-2.17; z=0.5: r_c ~ t^1.36, rho(0) ~ t^-2.72, cosmic mean ~ t^-2.37
-clock floor at z = 2 (Sect. 9): nominal 82; spin at the 84th percentile 52; lowest choice of Table 1 45; both 36 km/s/kpc
+clock floor at z = 2 (Sect. 9): nominal 82; spin at the 84th percentile 52; lowest choice of Table II 45; both 36 km/s/kpc
 clock: 2^-0.8 = 0.57; NGC 2915 has 2.29 times the v/r_c of DDO 154 and stopped growing at 0.52 of its time (2.29^-0.82 = 0.51)
 clock: NGC1705 v/r_c = 300 reads z = 5.9
 clock: NGC4214 v/r_c = 279 reads z = 5.6
 clock: observed v/r_c of the 79 dwarfs 16/50/84 % = 18.3/28.7/61.6 km/s/kpc; nominal reading of the median: z_acc = 0.64 (t = 7.51 Gyr)
-clock: nominal v/r_c at z = 2 and 3: 82 and 129; band of Table 1 at z = 2: 45-324, at z = 3: 70-672
+clock: nominal v/r_c at z = 2 and 3: 82 and 129; band of Table II at z = 2: 45-324, at z = 3: 70-672
 resolution/distance: Spearman log(v/rc)-D -0.25 (p=0.024), -R1 -0.28 (p=0.014); log rc = a + b log v + c log D: b=0.84+-0.20, c=0.23+-0.09; fraction rc<2R1 0.23
   all: N=79 r_c ~ v^1.02+-0.18, median v/rc 28.7, std log(v/rc) 0.293, Spearman q-D -0.25
   rc>2R1: N=61 r_c ~ v^1.13+-0.19, median v/rc 27.7, std log(v/rc) 0.233, Spearman q-D -0.22
@@ -207,5 +208,7 @@ ML with log D covariate: b=0.77+-0.22, c=0.21+-0.09
 RAR: outer g_bar/g_dag median 0.038; R_last/r_c median 3.33; Sigma_M = g_dag/(2 pi G) = 137.0 Msun/pc^2; RAR excess (M_b = v^4/G g_dag) / (v^2 r_c/4G): median 1.05 (16/84 0.63/2.40)
   free-c fits: observed curves median c -0.01, median error 4.3; RAR curves median c +0.10, median error 28.9
   Sigma(v) from LSQ line at v = 40, 73, 130 km/s: 93, 169, 297
-Compactness (Sect. 6.4; compactness_check.py): log(v/r_c) vs mu0[3.6, face-on] Pearson r = -0.60 (all 79), -0.65 (dark matter dominant at r_c, N=70), -0.69 (share < 0.3, N=50)
-  dark matter alone (SPARC mass models, baryons subtracted): r = -0.60, -0.53, -0.52, -0.41 for disc Y = 0.3, 0.5, 0.7, 1.0; baryon share HSB 0.25, LSB 0.23
+Compactness (Sec. VI D; compactness_check.py, full output in compactness_check_out.txt):
+  all 79                                         N=79  Pearson r=-0.60 (p=5.2e-09)  Spearman -0.54 (p=3.4e-07)  median v/rc HSB 34 (41) LSB 23 (38)
+  dark matter dominates at r_c (share < 1/2)     N=70  Pearson r=-0.65 (p=1.2e-09)  Spearman -0.56 (p=6.0e-07)  median v/rc HSB 34 (34) LSB 24 (36)
+  dark matter strongly dominates (share < 0.3)   N=50  Pearson r=-0.69 (p=2.9e-08)  Spearman -0.49 (p=2.7e-04)  median v/rc HSB 35 (23) LSB 22 (27)

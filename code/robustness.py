@@ -49,7 +49,10 @@ B3 = list(csv.DictReader(open(os.path.join(SP, "parodi2018_B3.csv"))))
 B1 = list(csv.DictReader(open(os.path.join(SP, "parodi2018_B1.csv"))))
 def fit(R, V, e):
     res = lambda p: (np.exp(p[0])*vn(R/np.exp(p[1]))-V)/e
-    s = min((least_squares(res, [np.log(V.max()), np.log(r)]) for r in [0.3, 1, 3, 10]), key=lambda s: s.cost)
+    def _try(r):                                   # a start whose iteration diverges is skipped
+        try: return least_squares(res, [np.log(V.max()), np.log(r)])
+        except ValueError: return None
+    s = min((s_ for s_ in map(_try, [0.3, 1, 3, 10]) if s_ is not None), key=lambda s: s.cost)
     dof = max(len(R)-2, 1); chi = 2*s.cost/dof
     cov = np.linalg.pinv(s.jac.T@s.jac)*max(chi, 1.0)
     cov[0, 0] = max(cov[0, 0], 1e-8); cov[1, 1] = max(cov[1, 1], 1e-8)
@@ -184,7 +187,7 @@ if __name__ == "__main__":
                f"bisector {np.median(M[:,1]):.2f}; fraction with ML b <= {pm:.2f} (data): {(M[:,0] <= pm).mean():.3f}")
 
     # ------------------------------------------------------------------ (5) energy budget
-    z8 = 0.8; y8 = y_at(t_of_z(z8))
+    z8 = 0.64; y8 = y_at(t_of_z(z8))          # median clock reading (Sec. VI C; Table III)
     Ms = np.array([0.5*10**(-0.4*(float(b["M36"])-3.24)) for b in B1])
     Mg = []
     for g in GAL:

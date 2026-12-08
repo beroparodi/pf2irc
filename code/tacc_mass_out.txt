@@ -1,0 +1,22 @@
+EPS main-progenitor epochs, calibrated: f = 0.739 gives the median end z = 0.64 at M = 7.1e+10 Msun
+  (for comparison, the half-mass epoch of this halo: z = 1.12)
+  M [Msun]   v [km/s] (M = v^3 t/(5.71 G))   z_f   t_f [Gyr]
+    1.0e+10       32                               0.73   7.14
+    3.0e+10       46                               0.68   7.43
+    7.1e+10       61                               0.64   7.68
+    2.0e+11       84                               0.59   7.99
+    6.4e+11      122                               0.54   8.37
+    2.0e+12      176                               0.48   8.76
+    4.0e+12      220                               0.45   9.01
+  d ln t_f / d ln M over the dwarfs (1e10 - 6.4e11 Msun): 0.038
+  d ln r_c / d ln t_acc at fixed v (z = 0.64): 1.35  ->  b = 1 + 3 x 0.038 x 1.35 = 1.15
+
+Spread of the end epoch at M = 7.1e+10: z_f 16-84% = 0.24-1.16, sigma(log t_f) = 0.157 dex
+  -> spread of log(v/r_c) from the end epoch: 0.21 dex; with the spin spread (0.13 dex, Sec. VI C) in quadrature: 0.25 dex (observed 0.29 dex)
+  matter gained after the end of core growth, by today (median): 1/f - 1 = 0.35 of the mass then
+
+End of growth this scaling gives for the lensing disks (M ~ v^3 t; iterated):
+  v = 140 km/s: M = 1.0e+12 Msun, end at z = 0.51
+  v = 190 km/s: M = 2.6e+12 Msun, end at z = 0.47
+  v = 240 km/s: M = 5.4e+12 Msun, end at z = 0.43
+(lensing_stacks_out.txt: fronts frozen at z_end with nothing beyond give chi2 = 31.8, 45.7, 63.3 for z_end = 0, 0.3, 0.6)

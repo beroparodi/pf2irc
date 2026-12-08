@@ -45,7 +45,7 @@ def one():
     return p[1], y.std(), np.corrcoef(x, y)[0, 1], 1.4826*np.median(np.abs(y-np.median(y))), spearmanr(x, y)[0]
 
 M = np.array([one() for _ in range(N)])
-np.save(f"mock2_{NOISE}_{BT:.1f}_{SI:.2f}_{SEED}.npy", M)
+np.save(f"mock2_{NOISE}_{BT:g}_{SI:.2f}_{SEED}.npy", M)
 print(f"{NOISE} b={BT} scatter={SI} seed={SEED}: N={N} median b {np.median(M[:,0]):.2f}; "
       f"P(b<=0.97) {(M[:,0]<=0.97).mean():.4f}; MAD {np.median(M[:,3]):.2f}; Spearman {np.median(M[:,4]):.2f}; "
       f"P(rho<=0.54) {(M[:,4]<=0.54).mean():.4f}", flush=True)

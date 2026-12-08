@@ -1,24 +1,24 @@
-"""Figs. 3 and 6 of the paper: the recipe inverted (Fig. 3), and the clock (Fig. 6).
+"""Figs. 2 and 3 of the paper: the clock (Fig. 2), and the recipe inverted (Fig. 3).
 
-    python3 fig_grow.py     ->  fig18_grow.png (Fig. 3), fig_clock.png (Fig. 6), fig_grow_out.txt
+    python3 fig_grow.py     ->  fig18_grow.png (Fig. 3), fig_clock.png (Fig. 2), fig_grow_out.txt
 
 Panels 1-2: DDO 154 and NGC 2915, observed curves, IRC today and at earlier epochs.
 Panel 3   : their core radius against cosmic time; dash-dotted: growth ending earlier with feedback eps
             rising linearly in time, which gives the same core today (Sect. 5.4).
-Fig. 6    : the clock, read as it is used: the end of growth t_acc (left axis, Gyr; right axis z_acc) against
+Fig. 2    : the clock, read as it is used: the end of core growth t_acc (left axis, Gyr; right axis z_acc) against
             the v/r_c seen today (Eq. 24, inverted), for the nominal choices (median spin, eps = 0, n = 2), with
-            the band of the 16 combinations of Table 1 (Lambda booked with k = 2/3 or 1, spin on top of E or
+            the band of the 16 combinations of Table II (Lambda booked with k = 2/3 or 1, spin on top of E or
             inside it, eps = 0 or +0.009, n = 2 or 1.76; y_band.py), evaluated at every epoch: the choices do not
-            depend on the epoch, Table 1 lists them at z = 2 and 0.5. The energy-removing layer, eps = -0.009, is
+            depend on the epoch, Table II lists them at z = 2 and 0.5. The energy-removing layer, eps = -0.009, is
             left out: it has a P18 solution only for growth ending late (z <~ 0.1-0.8, depending on the other
-            choices; Table 1, note a), so it cannot form a band. Ticks at the bottom: the observed v/r_c of the
+            choices; Table II, note a), so it cannot form a band. Ticks at the bottom: the observed v/r_c of the
             79 SPARC dwarfs (16-84 % range shaded, median dashed, its reading dotted). The two galaxies: their
             epoch is not measured but read off the clock; dot = reading at the median spin, horizontal bar =
             1-sigma error of v/r_c from the fit errors of v and r_c, vertical bar = epochs for spins between the
             16th and 84th percentile of the halo distribution (lambda = 0.035 exp(-+0.5)) together with that
-            error. The choices of Table 1 are common to all galaxies and shift them together. Squares: the
+            error. The choices of Table II are common to all galaxies and shift them together. Squares: the
             predictions for z = 2 and 3. Shaded at the top: growth ending after today. v/r_c is the same for all v.
-Uses recipe.py (Sect. 5.3) and y_band.py (Table 1). Units: kpc, km/s; times in Gyr.
+Uses recipe.py (Sec. V A) and y_band.py (Table II). Units: kpc, km/s; times in Gyr.
 """
 import csv, io, contextlib
 import numpy as np
@@ -73,7 +73,7 @@ ax[2].set_xlabel(r"cosmic time $t$ [Gyr]"); ax[2].set_ylabel(r"$r_c$ [kpc]"); ax
 ax[2].legend(frameon=False, fontsize=7, loc="lower right", handlelength=1.4, handletextpad=0.5); ax[2].set_title(r"core growth, $\lambda=0.035$", fontsize=8.5)
 
 # ---- panel 4: the clock, end of growth against the v/r_c seen today
-fig2, a4 = plt.subplots(figsize=(3.46, 2.7))                # Fig. 6: single column
+fig2, a4 = plt.subplots(figsize=(3.46, 2.7))                # Fig. 2: single column
 combos = [dict(k=k, s=s, eps=e, n=n) for k in (2/3, 1.0) for s in (0, 1) for e in (0.0, 0.009) for n in (2.0, 1.76)]
 zz = np.concatenate([np.linspace(-0.45, 1, 146), np.linspace(1.01, 25, 400)])   # z < 0: growth ending after today
 TT = np.array([t_of_z(z) for z in zz])
@@ -87,7 +87,7 @@ p16, p50, p84 = np.percentile(vr, [16, 50, 84])
 def zread(q, **kw):                                         # end of growth at which v/r_c = q (may be < 0)
     f = lambda z: yb.vrc_model(z, **kw)[0] - q
     return brentq(f, -0.45, 25)
-a4.fill_between(xg, tlo, thi, color="0.85", lw=0, label="Table 1 choices")
+a4.fill_between(xg, tlo, thi, color="0.85", lw=0, label="Table II choices")
 a4.axvspan(p16, p84, color="#d08a1e", alpha=0.15, lw=0)
 a4.axvline(p50, c="#d08a1e", lw=1.0, ls="--")
 a4.plot(xg, tq(nomx), c="k", lw=1.6, label="nominal")
@@ -106,10 +106,10 @@ for gname, (za, vrg, col) in zacc_gal.items():
     a4.plot(vrg, tn, "o", ms=3.0, c=col, mec="white", mew=0.5, zorder=7)
     zc = [zread(vrg, **kw) for kw in combos]
     report(f"clock reading {gname}: v/r_c = {vrg:.1f} +- {sq:.1f}; median spin z = {za:.2f} (measurement error alone "
-           f"{zread(vrg-sq):.2f}-{zread(vrg+sq):.2f}); spins 16-84 % with the error {z1:.2f}-{z2:.2f}; choices of Table 1 "
+           f"{zread(vrg-sq):.2f}-{zread(vrg+sq):.2f}); spins 16-84 % with the error {z1:.2f}-{z2:.2f}; choices of Table II "
            f"{min(zc):.2f}-{max(zc):.2f}")
 _rat = [t_of_z(zread(zacc_gal["DDO154"][1], **kw))/t_of_z(zread(zacc_gal["NGC2915"][1], **kw)) for kw in combos]
-report(f"clock reading: under each choice of Table 1, t_acc(DDO154)/t_acc(NGC2915) = {min(_rat):.2f}-{max(_rat):.2f}")
+report(f"clock reading: under each choice of Table II, t_acc(DDO154)/t_acc(NGC2915) = {min(_rat):.2f}-{max(_rat):.2f}")
 for zp in (2, 3):
     a4.plot(yb.vrc_model(zp)[0], t_of_z(zp), "s", ms=3.3, mfc="white", mec="k", mew=0.8, zorder=5)
 a4.text(yb.vrc_model(2)[0]*1.2, t_of_z(2), "predicted", fontsize=7, ha="left", va="center")
@@ -117,14 +117,14 @@ a4.set_xscale("log"); a4.set_yscale("log"); a4.set_xlim(5, 800); a4.set_ylim(0.7
 a4.set_xticks([10, 30, 100, 300]); a4.set_xticklabels(["10", "30", "100", "300"])
 a4.minorticks_off(); a4.set_yticks([1, 2, 5, 10]); a4.set_yticklabels(["1", "2", "5", "10"])
 a4.set_yticks([t for t in range(1, 14) if t not in (1, 2, 5, 10)], minor=True); a4.set_yticklabels([], minor=True)   # every Gyr up to today
-a4.set_xlabel(r"$v/r_c$ today [km s$^{-1}$ kpc$^{-1}$]"); a4.set_ylabel(r"end of growth $t_{\rm acc}$ [Gyr]", labelpad=1)
+a4.set_xlabel(r"$v/r_c$ today [km s$^{-1}$ kpc$^{-1}$]"); a4.set_ylabel(r"end of core growth $t_{\rm acc}$ [Gyr]", labelpad=1)
 a4r = a4.twinx(); a4r.set_yscale("log"); a4r.set_ylim(a4.get_ylim()); _zt = [0, 0.5, 1, 2, 3, 6]
 a4r.set_yticks([t_of_z(z) for z in _zt]); a4r.set_yticklabels([str(z) for z in _zt]); a4r.minorticks_off()
 a4r.set_ylabel(r"$z_{\rm acc}$", labelpad=1)
 a4.legend(frameon=False, fontsize=7, loc="upper right", bbox_to_anchor=(1.0, 0.89), handlelength=1.4, labelspacing=0.25, borderpad=0.1, borderaxespad=0.2)
 _m = (zz > 0) & (zz < 4)
 report(f"clock: nominal law t_acc ~ (v/r_c)^{np.polyfit(np.log(nomx[_m]), np.log(TT[_m]), 1)[0]:.2f} for 0 < z < 4; v/r_c for growth "
-       f"ending today {yb.vrc_model(0)[0]:.1f} (choices of Table 1 {min(c[np.argmin(abs(zz))] for c in cx):.1f}-"
+       f"ending today {yb.vrc_model(0)[0]:.1f} (choices of Table II {min(c[np.argmin(abs(zz))] for c in cx):.1f}-"
        f"{max(c[np.argmin(abs(zz))] for c in cx):.1f}); dwarfs below the nominal value: {(vr < yb.vrc_model(0)[0]).sum()}")
 def _parts(z):                                              # t, y, lag factor and v/r_c at the end of growth z
     t = yb.t_of_z(z); return t, yb.vrc_model(z)[1], 1+yb.CL*yb.L3*t*t/yb.K**2, yb.vrc_model(z)[0]
@@ -142,7 +142,7 @@ for _z in (2, 1, 0.5):                                       # growth exponents 
 report("growth with Lambda (Sect. 5.1): " + "; ".join(_gx))
 _l84 = LAMSPIN*np.exp(0.5)
 report(f"clock floor at z = 2 (Sect. 9): nominal {yb.vrc_model(2)[0]:.0f}; spin at the 84th percentile {yb.vrc_model(2, lam=_l84)[0]:.0f}; "
-       f"lowest choice of Table 1 {min(yb.vrc_model(2, **kw)[0] for kw in combos):.0f}; both {min(yb.vrc_model(2, lam=_l84, **kw)[0] for kw in combos):.0f} km/s/kpc")
+       f"lowest choice of Table II {min(yb.vrc_model(2, **kw)[0] for kw in combos):.0f}; both {min(yb.vrc_model(2, lam=_l84, **kw)[0] for kw in combos):.0f} km/s/kpc")
 _r = zacc_gal["NGC2915"][1]/zacc_gal["DDO154"][1]
 report(f"clock: 2^-0.8 = {2**-0.8:.2f}; NGC 2915 has {_r:.2f} times the v/r_c of DDO 154 and stopped growing at "
        f"{t_of_z(zacc_gal['NGC2915'][0])/t_of_z(zacc_gal['DDO154'][0]):.2f} of its time ({_r:.2f}^-0.82 = {_r**-0.82:.2f})")
@@ -159,7 +159,7 @@ fig2.tight_layout(); fig2.savefig("fig_clock.png", dpi=DPI); plt.close(fig2)
 
 report(f"clock: observed v/r_c of the 79 dwarfs 16/50/84 % = {p16:.1f}/{p50:.1f}/{p84:.1f} km/s/kpc; "
        f"nominal reading of the median: z_acc = {zmed:.2f} (t = {t_of_z(zmed):.2f} Gyr)")
-report(f"clock: nominal v/r_c at z = 2 and 3: {yb.vrc_model(2)[0]:.0f} and {yb.vrc_model(3)[0]:.0f}; band of Table 1 "
+report(f"clock: nominal v/r_c at z = 2 and 3: {yb.vrc_model(2)[0]:.0f} and {yb.vrc_model(3)[0]:.0f}; band of Table II "
        f"at z = 2: {np.nanmin([yb.vrc_model(2, **kw)[0] for kw in combos]):.0f}-{np.nanmax([yb.vrc_model(2, **kw)[0] for kw in combos]):.0f}, "
        f"at z = 3: {np.nanmin([yb.vrc_model(3, **kw)[0] for kw in combos]):.0f}-{np.nanmax([yb.vrc_model(3, **kw)[0] for kw in combos]):.0f}")
 open("fig_grow_out.txt", "w").write("\n".join(out) + "\n")

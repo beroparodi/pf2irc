@@ -20,6 +20,6 @@ for f in files:
     M = np.load(f); n = len(M)
     kb = int((M[:, 0] <= 0.97).sum()); kr = int((M[:, 4] <= 0.54).sum())
     lb, hb = cp(kb, n); lr, hr = cp(kr, n)
-    rows.append(f"{noise:9s} {float(bt):5.1f} {float(si):6.2f} {n:5d}  {np.median(M[:,0]):.2f} ({np.percentile(M[:,0],16):.2f}-{np.percentile(M[:,0],84):.2f})"
+    rows.append(f"{noise:9s} {float(bt):5.2f} {float(si):6.2f} {n:5d}  {np.median(M[:,0]):.2f} ({np.percentile(M[:,0],16):.2f}-{np.percentile(M[:,0],84):.2f})"
                 f"    {np.median(M[:,3]):.2f}   {np.median(M[:,4]):.2f}   {kb/n:.3f} [{lb:.3f}-{hb:.3f}]    {kr/n:.3f} [{lr:.3f}-{hr:.3f}]")
 open("mock_calib2_summary.txt", "w").write("\n".join(rows) + "\n"); print("\n".join(rows))

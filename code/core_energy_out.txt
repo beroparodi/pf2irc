@@ -1,0 +1,13 @@
+(1) Energy to grow the core against the supernova energy of the observed stars (79 SPARC dwarfs)
+  E_core = 0.48 v^4 r_c/G: median 1.45e+56 erg (16-84%: 1.0e+55-7.4e+56)
+  M_* (0.5 Msun/Lsun at 3.6 um): median 4.92e+08 Msun; supernova energy median 8.21e+57 erg
+  coupling needed E_core/E_SN: median 0.023, 16-84% 0.004-0.066; above 0.1 in 8 galaxies, above 1 in 1
+  trend: coupling ~ v^2.5
+  check of M_*: 34 galaxies also in Lelli et al. (2016a); our M_* / theirs: median 0.97
+
+(2) Spin and the inner scale: cold edge (cusp closure) against hot edge (NFW)
+  spins of 16-84%: lambda = 0.0212-0.0577
+  cold edge, cusp, Lambda negligible: y = 1/(4 lambda^2) ratio between them = 7.4
+  hot edge, NFW c =  5: U = -2F(c) = -2.04 (1/2)v^2M; spin range moves c by -0.08 (-1.6%)
+  hot edge, NFW c = 10: U = -2F(c) = -2.51 (1/2)v^2M; spin range moves c by -0.10 (-1.0%)
+  hot edge, NFW c = 15: U = -2F(c) = -2.89 (1/2)v^2M; spin range moves c by -0.12 (-0.8%)

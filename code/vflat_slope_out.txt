@@ -1,0 +1,20 @@
+  (P18) d ln r_c / d ln v: median 2.58
+v fixed at V_flat of P18 (N = 54), r_c refitted: b = 0.88 +- 0.18, intrinsic scatter 0.23 dex (b = 1 at -0.7 sigma, b = 2 at 6.2 sigma)
+  mocks b_true = 0.5, noise W: recovered b median 0.55 (16-84% 0.37-0.83); fraction <= data 0.90
+  mocks b_true = 0.5, noise r: recovered b median 0.53 (16-84% 0.29-0.72); fraction <= data 0.98
+  mocks b_true = 1.0, noise W: recovered b median 1.01 (16-84% 0.79-1.23); fraction <= data 0.30
+  mocks b_true = 1.0, noise r: recovered b median 1.02 (16-84% 0.79-1.23); fraction <= data 0.30
+  mocks b_true = 1.5, noise W: recovered b median 1.49 (16-84% 1.23-1.76); fraction <= data 0.02
+  mocks b_true = 1.5, noise r: recovered b median 1.46 (16-84% 1.23-1.67); fraction <= data 0.00
+  mocks b_true = 2.0, noise W: recovered b median 1.97 (16-84% 1.72-2.12); fraction <= data 0.00
+  mocks b_true = 2.0, noise r: recovered b median 1.92 (16-84% 1.67-2.13); fraction <= data 0.00
+  (SPARC) d ln r_c / d ln v: median 2.58
+v fixed at V_flat of SPARC (N = 34), r_c refitted: b = 0.50 +- 0.28, intrinsic scatter 0.18 dex (b = 1 at -1.8 sigma, b = 2 at 5.3 sigma)
+  mocks b_true = 0.5, noise W: recovered b median 0.65 (16-84% 0.28-1.05); fraction <= data 0.38
+  mocks b_true = 0.5, noise r: recovered b median 0.73 (16-84% 0.41-1.07); fraction <= data 0.32
+  mocks b_true = 1.0, noise W: recovered b median 1.18 (16-84% 0.88-1.51); fraction <= data 0.02
+  mocks b_true = 1.0, noise r: recovered b median 1.11 (16-84% 0.78-1.48); fraction <= data 0.08
+  mocks b_true = 1.5, noise W: recovered b median 1.52 (16-84% 1.25-1.94); fraction <= data 0.02
+  mocks b_true = 1.5, noise r: recovered b median 1.56 (16-84% 1.14-1.92); fraction <= data 0.00
+  mocks b_true = 2.0, noise W: recovered b median 2.12 (16-84% 1.75-2.53); fraction <= data 0.00
+  mocks b_true = 2.0, noise r: recovered b median 2.08 (16-84% 1.62-2.35); fraction <= data 0.00

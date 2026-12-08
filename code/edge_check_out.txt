@@ -1,0 +1,35 @@
+(1) Edge term s = sigma_r^2/v^2 at the front (a net loss during growth; median spin, nominal choices)
+  sigma_r/v     s      end of core growth for v/r_c = 28.7    v/r_c at z = 2 (still growing)   last epoch with a P18 core
+  0.000      0.0000       z = 0.64                         81.6                       z <= 4.00
+  0.030      0.0009       z = 0.58                         90.1                       z <= 4.00
+  0.050      0.0025       z = 0.48                        113.3                       z <= 4.00
+  0.070      0.0049       z = 0.32                        244.0                       z <= 2.85
+  0.090      0.0081       z = 0.13                          nan                       z <= 0.66
+  0.095      0.0090       z = 0.08                          nan                       z <= 0.50
+  0.100      0.0100       z = 0.02                          nan                       z <= 0.36
+  0.110      0.0121       z = 0.00                          nan                       z <= 0.14
+
+(2) Rise of v/r_c from z = 0.5 to z = 2 for galaxies still growing (fixed v)
+  nominal                            v/r_c(0.5) =   24.5   v/r_c(2) =   81.6   ratio 3.32
+  Lambda coefficient 1               v/r_c(0.5) =   21.5   v/r_c(2) =   78.6   ratio 3.65
+  spin inside -v^2/2                 v/r_c(0.5) =   33.0   v/r_c(2) =  145.6   ratio 4.41
+  inner exponent 1.76                v/r_c(0.5) =   33.4   v/r_c(2) =  122.8   ratio 3.68
+  spin 16th percentile               v/r_c(0.5) =   29.1   v/r_c(2) =  110.0   ratio 3.77
+  spin 84th percentile               v/r_c(0.5) =   17.8   v/r_c(2) =   51.8   ratio 2.92
+  net energy during growth +0.020    v/r_c(0.5) =   11.7   v/r_c(2) =   31.5   ratio 2.69
+  net energy during growth +0.009    v/r_c(0.5) =   16.0   v/r_c(2) =   45.6   ratio 2.84
+  net energy during growth +0.000    v/r_c(0.5) =   24.5   v/r_c(2) =   81.6   ratio 3.32
+  net energy during growth -0.002    v/r_c(0.5) =   28.4   v/r_c(2) =  104.5   ratio 3.68
+  net energy during growth -0.004    v/r_c(0.5) =   34.2   v/r_c(2) =  160.0   ratio 4.69
+  range over these cases: 2.69-4.69
+  halo models, dark matter only, v = 73 km/s, same baseline: CDM (NFW) 1.18; SIDM 1 cm2/g 1.25; SIDM 3 cm2/g 1.28; SIDM 10 cm2/g 1.27; SIDM v-dep. 1.27; full core, sizes scale with halo 1.47; full core, sizes fixed 1.01; Read+16  , sizes scale with halo 1.44; Read+16  , sizes fixed 1.32
+  massive disks, v = 150 km/s: CDM (NFW) 1.33; SIDM 1 cm2/g 1.38; SIDM 3 cm2/g 1.40
+  halo range 1.01-1.47 (v = 73), 1.33-1.40 (v = 150); ours does not depend on v
+
+(3) Edge of an NFW halo in Jeans equilibrium (radius in r_s, G M(r) = ln(1+r) - r/(1+r) in these units)
+  c =  5, beta = 0.00: sigma_r/V_c(R_vir) = 0.57, s = 0.23
+  c =  5, beta = 0.25: sigma_r/V_c(R_vir) = 0.62, s = 0.28
+  c = 10, beta = 0.00: sigma_r/V_c(R_vir) = 0.55, s = 0.17
+  c = 10, beta = 0.25: sigma_r/V_c(R_vir) = 0.59, s = 0.19
+  c = 15, beta = 0.00: sigma_r/V_c(R_vir) = 0.54, s = 0.14
+  c = 15, beta = 0.25: sigma_r/V_c(R_vir) = 0.58, s = 0.16

@@ -34,6 +34,20 @@ def ours_ended(R, v, z_acc=0.6):
     Rb = front(v, z_acc)
     return np.where(R <= Rb, 1.0, np.sqrt(Rb/R)), Rb
 
+# Matter gained after the end of core growth, by today, as a fraction of the mass then: the LCDM median for the
+# main progenitor of a dwarf halo when the end of growth is calibrated on the clock (tacc_mass.py: 1/f - 1 = 0.35).
+LATER = 0.35
+
+def ours_seed_lcdm(R, v, z_acc=0.6, later=LATER):
+    """The seed used up at z_acc (core and front of the seed fixed then); afterward less bound matter adds a fraction
+    `later` of the seed's mass by today. It halts outside the seed's front and is spread like continuing accretion,
+    scaled down: M(R) = M_seed + w [M_cont(R) - M_seed], i.e. v_c^2 = (1 - w) v_ended^2 + w v_cont^2, with
+    w = later / (R_b(today)/R_b(z_acc) - 1), the ratio of the mass gained to what accretion at the seed's energy
+    would have added."""
+    ve, Rbe = ours_ended(R, v, z_acc); vc, Rb0 = ours_continuing(R, v)
+    w = later/(Rb0/Rbe - 1)
+    return np.sqrt((1 - w)*ve**2 + w*vc**2), Rbe
+
 def nfw_curve(R, V200):
     rhos, rs, M200 = nfw_from_V200(V200, 0.0)
     x = R/rs
@@ -42,18 +56,20 @@ def nfw_curve(R, V200):
 if __name__ == "__main__":
     out = []
     def rep(s): print(s); out.append(s)
-    Rs = np.array([10, 20, 50, 100, 150, 200, 300.0])
+    Rs = np.array([10, 20, 50, 100, 150, 200, 300, 1000.0])
     rep("v_c(R)/v, with v the P18 speed fitted to the inner curve; R in kpc")
-    rep("  model                               " + "".join(f"{r:7.0f}" for r in Rs))
+    rep("  model                                            " + "".join(f"{r:7.0f}" for r in Rs))
     Vgrid = np.geomspace(20, 160, 30)
     vp18 = np.array([halo_p18(V, 0.0, 0.0)[0] for V in Vgrid])
     for v in (50, 73, 100):
         V200 = np.interp(v, vp18, Vgrid)
         c1, Rb0 = ours_continuing(Rs, v)
         c2, Rb6 = ours_ended(Rs, v)
+        c3, _ = ours_seed_lcdm(Rs, v, 0.6)
         cn, rs = nfw_curve(Rs, V200)
         rep(f"v = {v} km/s:")
-        rep(f"  ours, accretion until today (R_b = {Rb0:3.0f})  " + "".join(f"{x:7.2f}" for x in c1))
-        rep(f"  ours, growth ended at z = 0.6 (R_b = {Rb6:3.0f}) " + "".join(f"{x:7.2f}" for x in c2))
+        rep(f"  ours, seed used up at z = 0.6, later LCDM infall " + "".join(f"{x:7.2f}" for x in c3))
+        rep(f"  ours, nothing after the seed (R_b = {Rb6:3.0f})  " + "".join(f"{x:7.2f}" for x in c2))
+        rep(f"  ours, seed's energy until today (R_b = {Rb0:3.0f}) " + "".join(f"{x:7.2f}" for x in c1))
         rep(f"  CDM/SIDM NFW (V200 = {V200:3.0f}, r_s = {rs:4.1f})   " + "".join(f"{x/v:7.2f}" for x in cn))
     open("outer_curve_out.txt", "w").write("\n".join(out) + "\n")

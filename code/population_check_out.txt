@@ -1,0 +1,6 @@
+Median of log(r_c/v): observed -1.458; model for f = 0.600: -1.527, 0.625: -1.510, 0.650: -1.494, 0.675: -1.473, 0.700: -1.454, 0.725: -1.436, 0.750: -1.415, 0.775: -1.395, 0.800: -1.379, 0.825: -1.360, 0.850: -1.337, 0.875: -1.317, 0.900: -1.295
+  adopted f = 0.700 (grid step 0.025)
+  spread: observed std 0.293 dex, model 0.294 dex; 16-50-84%: observed [-1.79  -1.458 -1.262], model [-1.74  -1.452 -1.186]
+  KS: D = 0.110, naive p = 0.276
+  calibrated p (parametric bootstrap, 300 samples, f refitted): 0.110
+  (make_figures.py, for comparison: one end epoch + spin + errors, KS p = 0.000; with a free extra Gaussian scatter, calibrated p = 0.000)

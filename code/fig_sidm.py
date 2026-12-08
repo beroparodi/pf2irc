@@ -22,7 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import recipe
 from sidm_compare import q_at, halo_p18, nfw_from_V200, vcirc, sidm_params, tc_gyr, tz
-from outer_curve import ours_continuing, ours_ended, nfw_curve
+from outer_curve import ours_continuing, ours_ended, ours_seed_lcdm, nfw_curve
 from corenfw_track import q_at as q_cnfw
 
 plt.rcParams.update({"font.size": 8.5, "savefig.bbox": "tight", "figure.dpi": 150})
@@ -57,7 +57,7 @@ a.plot([z_end], [MED], "o", ms=3.5, color=C_OURS, zorder=6)
 a.plot([0], [MED], "o", ms=6, mfc="white", mec="0.15", mew=1.2, zorder=5)
 a.annotate("SPARC median today", (0, MED), (0.18, 11.0), fontsize=7, color="0.25",
            arrowprops=dict(arrowstyle="-", color="0.5", lw=0.7, relpos=(0.1, 1.0)))
-a.annotate("end of growth, $z\\approx%.2f$" % z_end, (z_end, MED), (1.0, 15.5), fontsize=6.5,
+a.annotate("end of core growth, $z\\approx%.2f$" % z_end, (z_end, MED), (1.0, 15.5), fontsize=6.5,
            color="0.25", va="center", arrowprops=dict(arrowstyle="-", color="0.5", lw=0.7, relpos=(0, 0.5)))
 # CDM with each galaxy's own baryons today (median over the sample, sidm_baryons_out.txt)
 cdm_b = float(re.search(r"CDM\s+N=\d+: median v/r_c\s+([\d.]+)", open("sidm_baryons_out.txt").read()).group(1))
@@ -88,15 +88,17 @@ a.grid(True, which="major", color="0.9", lw=0.6); a.set_axisbelow(True)
 a.legend(frameon=False, fontsize=6.2, loc="upper left", handlelength=1.8, labelspacing=0.25, ncol=2, columnspacing=0.6)
 
 # right: the outer curve
-R = np.geomspace(0.3, 400, 300)
+R = np.geomspace(0.3, 600, 320)
 rc06 = recipe.grow(V, 0.035, 0.6)[0]
 inner = recipe.irc(R, V, rc06)/V
-c1, Rb0 = ours_continuing(R, V)
-c2, Rb6 = ours_ended(R, V)
+c1, Rb6 = ours_seed_lcdm(R, V, 0.6)
+c2, _ = ours_ended(R, V)
 b = ax[1]
-b.plot(R, np.where(R <= Rb6, inner, c2*inner), color=C_OURS, lw=2, label="this model, growth ended at $z=0.6$")
-b.plot(R, np.where(R <= Rb0, inner, c1*inner), color=C_OURS, lw=1.4, ls="--",
-       label="this model, accretion until today")
+# both: the seed used up at z = 0.6, which fixes the core and the seed's front; solid: afterward less bound matter
+# adds the LCDM 35% of the mass by today outside the seed's front (Sec. VII E); dashed: nothing after the seed
+b.plot(R, np.where(R <= Rb6, inner, c1*inner), color=C_OURS, lw=2, label=r"this model, later $\Lambda$CDM infall")
+b.plot(R, np.where(R <= Rb6, inner, c2*inner), color=C_OURS, lw=1.4, ls="--",
+       label="this model, nothing after the seed")
 # CDM/SIDM halo with the same inner P18 speed
 Vg = np.geomspace(20, 160, 30)
 vp = np.array([halo_p18(x, 0.0, 0.0)[0] for x in Vg])
@@ -118,18 +120,23 @@ RL = np.array(RL); RLmed, RL16, RL84 = np.percentile(RL, [50, 16, 84])
 b.axvspan(0.3, RL84, color="0.93", lw=0, zorder=0)
 for r_ in RL:                                    # one tick per galaxy: its last measured radius
     b.plot([r_, r_], [0, 0.045], color="0.45", lw=0.6)
-b.text(0.36, 1.18, "observed", fontsize=6.5, color="0.35", ha="left", va="top")
+b.text(0.36, 1.18, "observed dwarfs", fontsize=6.5, color="0.35", ha="left", va="top")
 open("fig_outer_out.txt", "w").write(
     "Last measured radius of the SPARC curves of the %d dwarfs with v = 55-95 km/s (Fig. 7, gray band and ticks):\n"
     "median %.1f kpc, 16-84%% %.1f-%.1f kpc, farthest %.1f kpc\n" % (len(RL), RLmed, RL16, RL84, RL.max()))
-b.axvline(Rb6, color="0.75", lw=0.7, ls=":"); b.axvline(Rb0, color="0.75", lw=0.7, ls=":")
-b.text(Rb6*0.93, 1.18, "front at $z=0.6$", fontsize=6.5, color="0.35", ha="right", va="top")
-b.text(Rb0*1.07, 1.18, "front today", fontsize=6.5, color="0.35", ha="left", va="top")
-b.set_xscale("log"); b.set_xlim(0.3, 400); b.set_ylim(0, 1.25)
+# stacked weak lensing of isolated late-type galaxies (Mistele et al. 2024; lensing_stacks.py), v = 140-250 km/s: in
+# units of the v fitted with our curve, radii x 73/v (in the model a faster galaxy has the same curve stretched by v/73)
+from lensing_stacks import stacked_points
+LP = stacked_points(V)
+b.errorbar(LP[:, 0], LP[:, 1], yerr=LP[:, 2], fmt="o", ms=3.2, color="0.1", ecolor="0.1", elinewidth=0.8, capsize=0,
+           zorder=7, label=r"lensing stacks of disks, $R\times73\,$km s$^{-1}/v$")
+b.axvline(Rb6, color="0.75", lw=0.7, ls=":")
+b.text(Rb6*0.93, 1.18, "front of the seed", fontsize=6.5, color="0.35", ha="right", va="top")
+b.set_xscale("log"); b.set_xlim(0.3, 600); b.set_ylim(0, 1.25)
 b.set_xlabel("radius $R$ [kpc]"); b.set_ylabel(r"$v_c/v$")
 b.set_xticks([1, 10, 100]); b.set_xticklabels(["1", "10", "100"])
 b.grid(True, which="major", color="0.9", lw=0.6); b.set_axisbelow(True)
-b.legend(frameon=False, fontsize=6.6, loc="lower center", bbox_to_anchor=(0.6, 0.0), handlelength=2.2, labelspacing=0.3)
+b.legend(frameon=False, fontsize=6.6, loc="lower center", bbox_to_anchor=(0.625, 0.0), handlelength=1.7, labelspacing=0.3)
 fig.tight_layout(w_pad=1.5)
 # the two panels are separate figures in the paper: the clock against halos (Fig. 6, Sec. VII C-D) and the outer
 # curve (Fig. 7, Sec. VII E); each is cut from the common canvas so that both keep the same size and fonts
@@ -137,6 +144,6 @@ fig.canvas.draw(); rend = fig.canvas.get_renderer()
 for a_, name in ((ax[0], "fig_sidm.png"), (ax[1], "fig_outer.png")):
     bb = a_.get_tightbbox(rend).transformed(fig.dpi_scale_trans.inverted()).padded(0.04)
     fig.savefig(name, dpi=300, bbox_inches=bb)
-print("fig_sidm.png and fig_outer.png written; front at z=0.6: %.0f kpc, today: %.0f kpc; r_c(z=0.6) = %.2f kpc" % (Rb6, Rb0, rc06))
+print("fig_sidm.png and fig_outer.png written; front of the seed (z=0.6): %.0f kpc; r_c(z=0.6) = %.2f kpc" % (Rb6, rc06))
 print("SPARC median %.1f read at z_end = %.2f; CDM with baryons today: %.1f" % (MED, z_end, cdm_b))
 print("feedback cores at z = 0 and 2: %.1f-%.1f and %.1f-%.1f" % (fb_lo[0], fb_hi[0], fb_lo[8], fb_hi[8]))

@@ -1,0 +1,108 @@
+=== LTG: chi2 over 50 kpc - 1 Mpc, one free v per mass bin ===
+bin 1 (10 radii):
+    flat                                           v = 132.3 km/s, chi2 =   3.3
+    seed used up at z=0.6, later LCDM accretion    v = 147.2 km/s, chi2 =   6.4, R_b = 192 kpc, v_c(1 Mpc) = 0.58 v
+    seed used up at the LCDM epoch, later accretion v = 145.4 km/s, chi2 =   5.5
+    seed used up at z=0.6, nothing after           v = 154.5 km/s, chi2 =  13.6
+    accretion at the seed's energy until today     v = 143.3 km/s, chi2 =   4.6
+bin 2 (10 radii):
+    flat                                           v = 169.5 km/s, chi2 =  14.0
+    seed used up at z=0.6, later LCDM accretion    v = 182.5 km/s, chi2 =   7.0, R_b = 238 kpc, v_c(1 Mpc) = 0.62 v
+    seed used up at the LCDM epoch, later accretion v = 179.8 km/s, chi2 =   7.3
+    seed used up at z=0.6, nothing after           v = 190.1 km/s, chi2 =   8.7
+    accretion at the seed's energy until today     v = 178.5 km/s, chi2 =   7.6
+bin 3 (10 radii):
+    flat                                           v = 199.4 km/s, chi2 =   4.1
+    seed used up at z=0.6, later LCDM accretion    v = 212.8 km/s, chi2 =   7.2, R_b = 278 kpc, v_c(1 Mpc) = 0.66 v
+    seed used up at the LCDM epoch, later accretion v = 209.3 km/s, chi2 =   4.6
+    seed used up at z=0.6, nothing after           v = 221.3 km/s, chi2 =  18.0
+    accretion at the seed's energy until today     v = 208.0 km/s, chi2 =   4.0
+bin 4 (10 radii):
+    flat                                           v = 238.4 km/s, chi2 =   5.6
+    seed used up at z=0.6, later LCDM accretion    v = 251.9 km/s, chi2 =  13.4, R_b = 329 kpc, v_c(1 Mpc) = 0.70 v
+    seed used up at the LCDM epoch, later accretion v = 248.0 km/s, chi2 =  10.7
+    seed used up at z=0.6, nothing after           v = 259.8 km/s, chi2 =  23.0
+    accretion at the seed's energy until today     v = 247.5 km/s, chi2 =  10.4
+total over 40 points: flat: 27.0, seed used up at z=0.6, later LCDM accretion: 34.0, seed used up at the LCDM epoch, later accretion: 28.1, seed used up at z=0.6, nothing after: 63.3, accretion at the seed's energy until today: 26.6
+=== All: chi2 over 50 kpc - 1 Mpc, one free v per mass bin ===
+bin 1 (10 radii):
+    flat                                           v = 136.1 km/s, chi2 =   2.8
+    seed used up at z=0.6, later LCDM accretion    v = 152.6 km/s, chi2 =  14.8, R_b = 199 kpc, v_c(1 Mpc) = 0.59 v
+    seed used up at the LCDM epoch, later accretion v = 150.8 km/s, chi2 =  13.1
+    seed used up at z=0.6, nothing after           v = 159.9 km/s, chi2 =  26.9
+    accretion at the seed's energy until today     v = 148.1 km/s, chi2 =  11.3
+bin 2 (10 radii):
+    flat                                           v = 176.0 km/s, chi2 =   8.3
+    seed used up at z=0.6, later LCDM accretion    v = 190.7 km/s, chi2 =   7.3, R_b = 249 kpc, v_c(1 Mpc) = 0.63 v
+    seed used up at the LCDM epoch, later accretion v = 187.9 km/s, chi2 =   6.0
+    seed used up at z=0.6, nothing after           v = 198.7 km/s, chi2 =  16.8
+    accretion at the seed's energy until today     v = 186.4 km/s, chi2 =   5.4
+bin 3 (10 radii):
+    flat                                           v = 210.8 km/s, chi2 =   7.6
+    seed used up at z=0.6, later LCDM accretion    v = 225.6 km/s, chi2 =  37.7, R_b = 295 kpc, v_c(1 Mpc) = 0.67 v
+    seed used up at the LCDM epoch, later accretion v = 222.2 km/s, chi2 =  26.7
+    seed used up at z=0.6, nothing after           v = 234.6 km/s, chi2 =  76.1
+    accretion at the seed's energy until today     v = 220.8 km/s, chi2 =  24.5
+bin 4 (10 radii):
+    flat                                           v = 260.4 km/s, chi2 =   4.6
+    seed used up at z=0.6, later LCDM accretion    v = 268.5 km/s, chi2 =  22.2, R_b = 351 kpc, v_c(1 Mpc) = 0.72 v
+    seed used up at the LCDM epoch, later accretion v = 265.2 km/s, chi2 =  13.3
+    seed used up at z=0.6, nothing after           v = 275.2 km/s, chi2 =  58.9
+    accretion at the seed's energy until today     v = 264.8 km/s, chi2 =  12.5
+total over 40 points: flat: 23.4, seed used up at z=0.6, later LCDM accretion: 82.1, seed used up at the LCDM epoch, later accretion: 59.1, seed used up at z=0.6, nothing after: 178.7, accretion at the seed's energy until today: 53.7
+=== ETG: chi2 over 50 kpc - 1 Mpc, one free v per mass bin ===
+bin 2 (10 radii):
+    flat                                           v = 199.3 km/s, chi2 =   3.7
+    seed used up at z=0.6, later LCDM accretion    v = 214.2 km/s, chi2 =  10.5, R_b = 280 kpc, v_c(1 Mpc) = 0.66 v
+    seed used up at the LCDM epoch, later accretion v = 211.2 km/s, chi2 =   8.6
+    seed used up at z=0.6, nothing after           v = 222.6 km/s, chi2 =  18.0
+    accretion at the seed's energy until today     v = 209.6 km/s, chi2 =   8.1
+bin 3 (10 radii):
+    flat                                           v = 226.7 km/s, chi2 =  13.7
+    seed used up at z=0.6, later LCDM accretion    v = 245.8 km/s, chi2 =  50.0, R_b = 321 kpc, v_c(1 Mpc) = 0.69 v
+    seed used up at the LCDM epoch, later accretion v = 240.7 km/s, chi2 =  38.2
+    seed used up at z=0.6, nothing after           v = 256.6 km/s, chi2 =  85.8
+    accretion at the seed's energy until today     v = 240.1 km/s, chi2 =  36.8
+bin 4 (10 radii):
+    flat                                           v = 265.9 km/s, chi2 =   5.2
+    seed used up at z=0.6, later LCDM accretion    v = 274.7 km/s, chi2 =  19.8, R_b = 359 kpc, v_c(1 Mpc) = 0.72 v
+    seed used up at the LCDM epoch, later accretion v = 271.0 km/s, chi2 =  12.1
+    seed used up at z=0.6, nothing after           v = 282.1 km/s, chi2 =  53.6
+    accretion at the seed's energy until today     v = 270.6 km/s, chi2 =  11.4
+total over 30 points: flat: 22.7, seed used up at z=0.6, later LCDM accretion: 80.2, seed used up at the LCDM epoch, later accretion: 58.9, seed used up at z=0.6, nothing after: 157.4, accretion at the seed's energy until today: 56.2
+
+Late types, data at the outermost radius relative to the mean inside 300 kpc:
+bin 1: v_in = 137.5 km/s, at 1036 kpc: 0.72 +- 0.23
+bin 2: v_in = 180.3 km/s, at 1036 kpc: 0.56 +- 0.22
+bin 3: v_in = 200.7 km/s, at 1036 kpc: 0.74 +- 0.19
+bin 4: v_in = 236.5 km/s, at 1036 kpc: 1.05 +- 0.16
+
+Late types, CDM halos fitted the same way (chi2 over 40 points; fitted parameters per mass bin):
+NFW, CDM concentration (1 parameter)             chi2 =  47.0;  137.83 | 171.67 | 199.09 | 233.33
+NFW, free concentration (2)                      chi2 =  20.6;  140.26 2.59 | 175.51 3.95 | 208.67 2.73 | 246.95 3.54
+gNFW, free inner slope, CDM concentration (2)    chi2 =  21.7;  136.44 1.95 | 172.39 1.80 | 200.76 1.95 | 238.56 1.95
+gNFW, free slope and concentration (3)           chi2 =  15.8;  139.53 1.30 2.57 | 176.59 0.00 3.76 | 207.80 1.28 2.62 | 240.55 1.95 1.08
+CDM concentrations c200 (Dutton & Maccio 2014) for V200 = 140, 175, 205, 240 km/s: 8.4, 7.9, 7.5, 7.1
+
+Late types, front frozen at z_end with nothing beyond (total chi2 over 40 points):
+z_end = 0.00: chi2 =  31.8
+z_end = 0.10: chi2 =  35.6
+z_end = 0.20: chi2 =  40.3
+z_end = 0.30: chi2 =  45.7
+z_end = 0.45: chi2 =  54.0
+z_end = 0.60: chi2 =  63.3
+z_end = 1.00: chi2 =  94.1
+A core still growing today (median spin 0.035) has v/r_c = 13.1 km/s/kpc, for every v (Sec. VII E)
+core frozen at z = 0.64, front grown to z = 0.3 (R_b = 119 kpc for v = 73, y = 46.6): eps = -0.0053
+core frozen at z = 0.64, front grown to z = 0.0 (R_b = 148 kpc for v = 73, y = 58.0): eps = -0.0104
+
+Correlation between radii: published error of averaged speeds / independent combination = 1.49, 1.48, 1.46, 1.43, 1.58, 1.58, 1.57, 1.54 (mean 1.52); Fig. 7 bars x 1.5; with errors x 1.5 all chi2 / 2.25
+
+Fig. 7 points (late types; v fitted with our curve; R x 73/v): R_scaled [kpc], v_c/v, error, number of values, our curve there; bars enlarged by CORR
+    23  0.946  0.089  4   1.000
+    39  0.926  0.062  8   1.000
+    65  0.954  0.072  5   1.000
+    99  0.968  0.065  7   0.992
+   166  0.955  0.070  6   0.885
+   260  0.859  0.090  6   0.731
+   400  0.750  0.135  4   0.624

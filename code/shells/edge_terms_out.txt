@@ -1,0 +1,7 @@
+=== seed035: 16 snapshots; per unit t (v = G = 1)
+halted matter H: M = 0.1750 (model R_b = M = 0.1751); inside R_b: M = 0.1513 (of which still on first infall 0.0%)
+  fraction of H beyond R_b: 13.5%
+  energies of H in units of the binding energy (1/2) v^2 M_H:  K_r +1.191  K_t +0.162  U -2.353  E = K+U -0.999  seed -0.998
+  virial: (2K+U)/|U| = +0.151   (0 for a cold, isolated equilibrium); radial share of K: 0.88
+  edge: surface term s = 4 pi R_b^3 P_r(R_b)/(v^2 M_b): H alone 0.239, with the infall 0.310   (closure tolerates <~0.009)
+  sigma_r / v of H at r/R_b = 0.2: 1.31, 0.4: 1.05, 0.6: 0.91, 0.8: 0.77, 1.0: 0.59, 1.2: 0.40, 1.4: 0.34

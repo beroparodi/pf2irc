@@ -14,15 +14,15 @@
   v -> V_flat of P18 (N = 54): b = 0.74 +- 0.20 (b=2 at 6.2 sigma)
   v -> V_flat of SPARC (Lelli et al. 2016b; N = 34): b = 0.36 +- 0.33 (b=2 at 4.9 sigma)
 [mock] 100 samples each; noise = errors x sqrt(chi2_nu) = x0.69; intrinsic scatter of the input: 0.05 dex (b=2), 0.30 dex (b=1)
-  true b = 2, scatter 0.05: recovered ML b = 1.89 (16-84%: 1.24-2.00; rms 0.39), bisector 1.88; fraction with ML b <= 0.97 (data): 0.000
+  true b = 2, scatter 0.05: recovered ML b = 1.90 (16-84%: 1.31-1.99; rms 0.38), bisector 1.88; fraction with ML b <= 0.97 (data): 0.000
   true b = 1, scatter 0.30: recovered ML b = 1.17 (16-84%: 1.04-1.32; rms 0.17), bisector 1.49; fraction with ML b <= 0.97 (data): 0.070
-  true b = 2, scatter 0.29: recovered ML b = 1.50 (16-84%: 1.23-1.79; rms 0.57), bisector 1.92; fraction with ML b <= 0.97 (data): 0.000
-[energy] growth ending at z = 0.8: y = 38.4; spin 3lam^2 = 0.0037; Lambda 2/3 ell = 0.0029
-  cooling eps_diss 16/50/84 = [-0.177 -0.085 -0.032]; feedback per unit f_c = [0.24  0.648 4.007]; f_c for balance = [0.027 0.098 0.26 ]
-  slopes vs log v: log|eps_diss| -0.55, log eps_fb -2.54
-  f_c = 0.098: net eps 16/50/84 = [-0.0585  0.      0.2552]; no P18 solution for 34 galaxies; core factor median 3.64; its slope d log r_c/d log v = -2.53
-  f_c = 0.078: net eps 16/50/84 = [-0.0627 -0.0123  0.1795]; no P18 solution for 42 galaxies; core factor median 3.70; its slope d log r_c/d log v = -2.53
-  f_c = 0.117: net eps 16/50/84 = [-0.0505  0.0088  0.3309]; no P18 solution for 28 galaxies; core factor median 4.50; its slope d log r_c/d log v = -2.17
+  true b = 2, scatter 0.29: recovered ML b = 1.45 (16-84%: 1.28-1.83; rms 0.57), bisector 1.93; fraction with ML b <= 0.97 (data): 0.000
+[energy] growth ending at z = 0.64: y = 36.4; spin 3lam^2 = 0.0037; Lambda 2/3 ell = 0.0037
+  cooling eps_diss 16/50/84 = [-0.182 -0.088 -0.033]; feedback per unit f_c = [0.254 0.684 4.226]; f_c for balance = [0.026 0.095 0.256]
+  slopes vs log v: log|eps_diss| -0.54, log eps_fb -2.54
+  f_c = 0.095: net eps 16/50/84 = [-0.0607  0.      0.262 ]; no P18 solution for 34 galaxies; core factor median 3.50; its slope d log r_c/d log v = -2.51
+  f_c = 0.076: net eps 16/50/84 = [-0.0648 -0.0126  0.1843]; no P18 solution for 41 galaxies; core factor median 3.43; its slope d log r_c/d log v = -2.64
+  f_c = 0.114: net eps 16/50/84 = [-0.0532  0.0085  0.3396]; no P18 solution for 28 galaxies; core factor median 4.37; its slope d log r_c/d log v = -2.17
 [spin] observed sd of log(R_d/r_c) = 0.296 +- 0.023 dex (median R_d/r_c 0.67)
   spin-dependent core (model; sigma_ln lambda = 0.5, epochs z = 0.5-1.2): intrinsic 0.103 dex, with errors (r_c 0.078, R_d 0.10) 0.163 dex -> data wider by 5.7 sigma
   spin-independent core (R_d/r_c ~ lambda): 0.217 dex, with errors 0.251 dex -> data wider by 1.9 sigma
