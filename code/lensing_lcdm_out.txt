@@ -1,0 +1,33 @@
+Late types, chi2 with one free parameter per mass bin (errors without correlations)
+
+=== fit range 50 kpc - 1 Mpc (40 points) ===
+flat                                                           chi2 =   27.0
+seed used up at the LCDM epoch, later accretion                chi2 =   28.1
+seed used up at z=0.6, later LCDM accretion                    chi2 =   34.0
+seed used up at z=0.6, nothing after                           chi2 =   63.3
+NFW, CDM concentration, single mass                            chi2 =   47.0
+DK14, orbiting term only, z = 0.0, scatter 0.0 dex             chi2 =   48.9;  log M200c = 11.97, 12.24, 12.44, 12.65
+DK14, orbiting term only, z = 0.0, scatter 0.2 dex             chi2 =   46.7;  log M200c = 11.93, 12.21, 12.41, 12.62
+DK14, orbiting term only, z = 0.0, scatter 0.3 dex             chi2 =   44.0;  log M200c = 11.89, 12.17, 12.37, 12.58
+DK14, with outer term, z = 0.0, scatter 0.0 dex                chi2 =   38.9;  log M200c = 11.92, 12.20, 12.40, 12.61
+DK14, with outer term, z = 0.0, scatter 0.2 dex                chi2 =   37.4;  log M200c = 11.88, 12.17, 12.37, 12.58
+DK14, with outer term, z = 0.0, scatter 0.3 dex                chi2 =   35.6;  log M200c = 11.84, 12.13, 12.33, 12.54
+DK14, orbiting term only, z = 0.3, scatter 0.2 dex             chi2 =   56.8;  log M200c = 11.91, 12.19, 12.38, 12.59
+DK14, with outer term, z = 0.3, scatter 0.2 dex                chi2 =   41.3;  log M200c = 11.84, 12.13, 12.33, 12.54
+
+=== fit range 50 kpc - 300 kpc (24 points) ===
+flat                                                           chi2 =   14.2
+seed used up at the LCDM epoch, later accretion                chi2 =   14.2
+seed used up at z=0.6, later LCDM accretion                    chi2 =   14.3
+seed used up at z=0.6, nothing after                           chi2 =   16.0
+NFW, CDM concentration, single mass                            chi2 =   22.7
+DK14, orbiting term only, z = 0.0, scatter 0.2 dex             chi2 =   20.3;  log M200c = 11.87, 12.19, 12.33, 12.52
+DK14, with outer term, z = 0.0, scatter 0.2 dex                chi2 =   18.9;  log M200c = 11.84, 12.17, 12.30, 12.49
+DK14, orbiting term only, z = 0.3, scatter 0.2 dex             chi2 =   21.4;  log M200c = 11.84, 12.16, 12.29, 12.47
+DK14, with outer term, z = 0.3, scatter 0.2 dex                chi2 =   19.4;  log M200c = 11.79, 12.12, 12.25, 12.44
+
+DK14 halo parameters at the best-fit masses (z = 0, 0.2 dex, with outer term, 1 Mpc range):
+bin 1: log M200c = 11.88, c200c = 8.6, nu = 0.77, alpha = 0.161, R200m = 309 kpc, r_t = 544 kpc; v_c at 100/300/1000 kpc = 151/128/92 km/s (orbiting only: 148/122/74)
+bin 2: log M200c = 12.17, c200c = 8.0, nu = 0.85, alpha = 0.162, R200m = 386 kpc, r_t = 675 kpc; v_c at 100/300/1000 kpc = 189/168/122 km/s (orbiting only: 187/161/104)
+bin 3: log M200c = 12.37, c200c = 7.6, nu = 0.91, alpha = 0.163, R200m = 450 kpc, r_t = 781 kpc; v_c at 100/300/1000 kpc = 220/200/148 km/s (orbiting only: 217/194/130)
+bin 4: log M200c = 12.58, c200c = 7.3, nu = 0.98, alpha = 0.164, R200m = 531 kpc, r_t = 915 kpc; v_c at 100/300/1000 kpc = 257/241/184 km/s (orbiting only: 254/235/166)

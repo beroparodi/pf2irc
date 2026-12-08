@@ -5,7 +5,7 @@ authors:
   - family-names: Parodi
     given-names: Bernhard R.
     affiliation: "GIBZ Gewerblich-industrielles Bildungszentrum Zug, Switzerland"
-version: 1.4.1
+version: 1.4.2
 date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/beroparodi/pf2irc"

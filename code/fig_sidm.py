@@ -8,12 +8,12 @@ matter only, halo age 0.75 t(z)), and CDM with feedback cores (coreNFW, corenfw_
 2016 in disks whose size scales with the halo; band: the four choices of core and size evolution). The open circle marks the median of the 79 SPARC dwarfs today; the dotted line
 reads it on our curve, at the median end of growth z_end; the square marks the median of CDM halos with each
 galaxy's own baryons today (sidm_baryons_out.txt). Arrows: published lower limits at z >~ 1 (paper, Sec. VII D),
-written to fig_sidm_limits_out.txt.
+written to fig_sidm_limits_out.txt; open blue circles: dark-matter-only CDM halos at the halo speeds of the four lensed disks.
 Right: circular speed in units of v against radius for v = 73 km/s: our model (inner curve P18 for growth ended at
 z = 0.6; flat to the front; beyond it the two bounds of outer_curve.py) and the CDM/SIDM halo of the same inner v
 (NFW outside the SIDM core; the SIDM 3 cm^2/g curve inside). Gray band: radii reached by the SPARC curves of our
 dwarfs with v = 55-95 km/s (up to the 84th percentile of their last radius; ticks: each galaxy's last radius), written to
-fig_outer_out.txt. Palette checked with the dataviz validator, except
+fig_outer_out.txt. The lensing stacks are shown in physical units in the lower panel of Fig. 7 (fig_lensing.py). Palette checked with the dataviz validator, except
 the brown of the feedback cores (#9a6a2f), added later and told apart by its long dashes and band.
 """
 import numpy as np
@@ -73,13 +73,21 @@ sal = [(0.912, 1.4), (1.056, 0.37), (1.034, 0.64), (1.116, 3.2)]
 #     fitted radius R (arcsec x kpc/arcsec); v/r_c >= (sqrt 3/2) V/R; the lower of the two CO lines is used
 lel = [(1.47, 332.0, 0.33*8.68), (2.24, 230.0, 0.28*8.45)]
 LIM = [(z, np.sqrt(np.pi*G*r*GCC), "0.45") for z, r in sal] + [(z, 0.5*np.sqrt(3)*V_/R_, "0.1") for z, V_, R_ in lel]
+# dark-matter-only CDM halos at the halo speeds of the four lensed disks (Salucci et al. 2007, Table 1: v_0h = 151,
+# 104, 166, 101 km/s), instead of v = 73 km/s (referee minor 11): open blue circles
+SAL_V = [151.0, 104.0, 166.0, 101.0]
+SAL_CDM = [q_at(z, 0.0, vq=vh) for (z, _), vh in zip(sal, SAL_V)]
+for (z, _), qc in zip(sal, SAL_CDM):
+    a.plot([z], [qc], marker="o", ms=3.6, mfc="white", mec=C_CDM, mew=1.1, ls="none", zorder=8)
 for z, q, c in LIM:
     a.plot([z], [q], marker="_", ms=7, mew=1.6, color=c, zorder=6)
     a.annotate("", xy=(z, q*1.28), xytext=(z, q), zorder=6,
                arrowprops=dict(arrowstyle="-|>", color=c, lw=1.0, mutation_scale=6, shrinkA=0, shrinkB=0))
 a.text(0.83, 78, "lensed disks,\ndark matter", fontsize=6.2, color="0.4", ha="right", va="center", linespacing=1.0)
 a.text(2.02, 158, "massive disks, total", fontsize=6.2, color="0.1", ha="center", va="center")
-open("fig_sidm_limits_out.txt", "w").write("".join("z = %.3f  v/r_c >= %.0f\n" % (z, q) for z, q, c in LIM))
+open("fig_sidm_limits_out.txt", "w").write("".join("z = %.3f  v/r_c >= %.0f\n" % (z, q) for z, q, c in LIM)
+    + "".join("lensed disk at z = %.3f, halo speed %.0f km/s: dark-matter-only CDM halo v/r_c = %.1f\n" % (z, vh, qc)
+              for (z, _), vh, qc in zip(sal, SAL_V, SAL_CDM)))
 a.set_yscale("log"); a.set_xlim(-0.06, 3.06); a.set_ylim(9, 500)
 a.set_xticks([0, 0.5, 1, 1.5, 2, 2.5, 3])
 a.set_xlabel("redshift $z$"); a.set_ylabel(r"$v/r_c$ at $v=73\,$km s$^{-1}$ [km s$^{-1}$ kpc$^{-1}$]")
@@ -124,12 +132,6 @@ b.text(0.36, 1.18, "observed dwarfs", fontsize=6.5, color="0.35", ha="left", va=
 open("fig_outer_out.txt", "w").write(
     "Last measured radius of the SPARC curves of the %d dwarfs with v = 55-95 km/s (Fig. 7, gray band and ticks):\n"
     "median %.1f kpc, 16-84%% %.1f-%.1f kpc, farthest %.1f kpc\n" % (len(RL), RLmed, RL16, RL84, RL.max()))
-# stacked weak lensing of isolated late-type galaxies (Mistele et al. 2024; lensing_stacks.py), v = 140-250 km/s: in
-# units of the v fitted with our curve, radii x 73/v (in the model a faster galaxy has the same curve stretched by v/73)
-from lensing_stacks import stacked_points
-LP = stacked_points(V)
-b.errorbar(LP[:, 0], LP[:, 1], yerr=LP[:, 2], fmt="o", ms=3.2, color="0.1", ecolor="0.1", elinewidth=0.8, capsize=0,
-           zorder=7, label=r"lensing stacks of disks, $R\times73\,$km s$^{-1}/v$")
 b.axvline(Rb6, color="0.75", lw=0.7, ls=":")
 b.text(Rb6*0.93, 1.18, "front of the seed", fontsize=6.5, color="0.35", ha="right", va="top")
 b.set_xscale("log"); b.set_xlim(0.3, 600); b.set_ylim(0, 1.25)

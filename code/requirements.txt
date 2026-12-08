@@ -1,0 +1,4 @@
+# Versions with which every script and output in this folder was produced (Python 3.13.18)
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2

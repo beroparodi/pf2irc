@@ -96,13 +96,4 @@ A core still growing today (median spin 0.035) has v/r_c = 13.1 km/s/kpc, for ev
 core frozen at z = 0.64, front grown to z = 0.3 (R_b = 119 kpc for v = 73, y = 46.6): eps = -0.0053
 core frozen at z = 0.64, front grown to z = 0.0 (R_b = 148 kpc for v = 73, y = 58.0): eps = -0.0104
 
-Correlation between radii: published error of averaged speeds / independent combination = 1.49, 1.48, 1.46, 1.43, 1.58, 1.58, 1.57, 1.54 (mean 1.52); Fig. 7 bars x 1.5; with errors x 1.5 all chi2 / 2.25
-
-Fig. 7 points (late types; v fitted with our curve; R x 73/v): R_scaled [kpc], v_c/v, error, number of values, our curve there; bars enlarged by CORR
-    23  0.946  0.089  4   1.000
-    39  0.926  0.062  8   1.000
-    65  0.954  0.072  5   1.000
-    99  0.968  0.065  7   0.992
-   166  0.955  0.070  6   0.885
-   260  0.859  0.090  6   0.731
-   400  0.750  0.135  4   0.624
+Correlation between radii: published error of averaged speeds / independent combination = 1.49, 1.48, 1.46, 1.43, 1.58, 1.58, 1.57, 1.54 (mean 1.52); with errors x 1.5 all chi2 / 2.25

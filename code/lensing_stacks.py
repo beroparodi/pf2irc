@@ -1,4 +1,4 @@
-"""The model against stacked weak lensing (Sec. VII E, Fig. 7, points).
+"""The model against stacked weak lensing (Sec. VII E; Fig. 7, lower panel, is drawn by fig_lensing.py).
 
     python3 lensing_stacks.py      -> lensing_stacks_out.txt
 
@@ -12,7 +12,7 @@ compares models but is not a probability.
 Model: R_b grows in proportion to v (Eq. 8), so its curve in units of v and R/v is the same for every galaxy
 (outer_curve.py). The core and the front of the seed stop growing when the seed is used up (z = 0.6 for the dwarfs);
 afterward less bound matter keeps arriving and halts outside the seed's front: (i) the LCDM amount, 35% more mass by
-today (ours_seed_lcdm; the curve of Fig. 7), with the seed used up at z = 0.6 or at the epoch LCDM assembly gives these
+today (ours_seed_lcdm; the solid curve of Fig. 7, upper panel), with the seed used up at z = 0.6 or at the epoch LCDM assembly gives these
 disks (tacc_mass.py); (ii) nothing after the seed: flat to the front, Keplerian beyond; (iii) for comparison,
 accretion at the seed's energy until today, i.e. a seed not yet used up. One free speed v per mass bin, as for a flat
 line. Also: chi2 for fronts frozen at other epochs, v/r_c of a core still growing today, and CDM halos (NFW with the
@@ -55,7 +55,7 @@ SHAPES = {"flat": lambda R, v: np.ones_like(R),
           "seed used up at the LCDM epoch, later accretion": lambda R, v: ours_seed_lcdm(R, v, z_lcdm(v))[0],
           "seed used up at z=0.6, nothing after": lambda R, v: ours_ended(R, v)[0],
           "accretion at the seed's energy until today": lambda R, v: ours_continuing(R, v)[0]}
-REF = "seed used up at z=0.6, later LCDM accretion"     # the curve of Fig. 7
+REF = "seed used up at z=0.6, later LCDM accretion"     # the solid curve of Fig. 7, upper panel
 
 def gnfw(R, V200, g, c=None):
     """Circular speed of a generalized NFW halo, rho ~ r^-g (1 + r/r_s)^(g-3) (g = 1: NFW), of virial speed V200
@@ -81,7 +81,7 @@ def fit_halo(R, Vd, s, f, bnds):
 
 # Published errors of radially averaged speeds (Mistele et al. 2024, Table 2, late types, statistical; R < 300 kpc and
 # R < 1000 kpc) against an independent combination of the same radial points: the ratio measures the correlation between
-# radii, for which the table gives no covariance. Fig. 7 enlarges the bars of its averaged points by this factor.
+# radii, for which the table gives no covariance (Sec. VII E: correlated errors would divide all chi2 by about two).
 PUB_VFLAT_ERR = {300: [11.9, 13.6, 11.9, 15.9], 1000: [10.4, 12.1, 10.1, 12.8]}
 
 def correlation_factor():
@@ -99,23 +99,6 @@ def correlation_factor():
 
 CORR = 1.5                                   # rounded mean of correlation_factor() (1.43-1.58)
 
-def stacked_points(vref=73.0, sample="LTG", edges=(18, 30, 50, 80, 130, 210, 340, 600), corr=CORR):
-    """Points for Fig. 7: each mass bin in units of the v fitted with our curve (REF), its radii
-    multiplied by vref/v (in the model a faster galaxy has the same curve stretched in radius in proportion to v);
-    then averaged over the four bins in intervals of scaled radius (inverse-variance weights); the formal error of
-    each average is enlarged by corr for the correlation between radii."""
-    d = read(); x, y, e = [], [], []
-    for b in range(1, 5):
-        R, Vd, s = d[(sample, b)]
-        v, _ = fit(R, Vd, s, SHAPES[REF])
-        x += list(R*vref/v); y += list(Vd/v); e += list(s/v)
-    x, y, e = map(np.array, (x, y, e)); P = []
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        m = (x >= lo) & (x < hi)
-        if not m.any(): continue
-        w = 1/e[m]**2
-        P.append((np.exp(np.sum(w*np.log(x[m]))/np.sum(w)), np.sum(w*y[m])/np.sum(w), corr/np.sqrt(np.sum(w)), m.sum()))
-    return np.array(P)
 
 if __name__ == "__main__":
     out = []
@@ -164,10 +147,5 @@ if __name__ == "__main__":
         rep(f"core frozen at z = 0.64, front grown to z = {zz:.1f} (R_b = {Rb:.0f} kpc for v = 73, y = {y:.1f}): eps = {g/(y + 0.25):+.4f}")
     cf = correlation_factor()
     rep("\nCorrelation between radii: published error of averaged speeds / independent combination = "
-        + ", ".join(f"{x:.2f}" for x in cf) + f" (mean {cf.mean():.2f}); Fig. 7 bars x {CORR}; with errors x {CORR} all chi2 / {CORR**2:.2f}")
-    rep("\nFig. 7 points (late types; v fitted with our curve; R x 73/v): R_scaled [kpc], v_c/v, error, number of values,"
-        " our curve there; bars enlarged by CORR")
-    for p in stacked_points():
-        m = ours_seed_lcdm(np.array([p[0]]), 73.0, 0.6)[0][0]
-        rep(f"{p[0]:6.0f}  {p[1]:.3f}  {p[2]:.3f}  {int(p[3])}   {m:.3f}")
+        + ", ".join(f"{x:.2f}" for x in cf) + f" (mean {cf.mean():.2f}); with errors x {CORR} all chi2 / {CORR**2:.2f}")
     open("lensing_stacks_out.txt", "w").write("\n".join(out) + "\n")

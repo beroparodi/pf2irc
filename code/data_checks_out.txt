@@ -1,0 +1,22 @@
+(29) fits with a relative error of v above 0.3
+galaxies: F574-2 (v = 52 +- 37), NGC4068 (v = 87 +- 60), NGC6789 (v = 96 +- 61), UGC02023 (v = 132 +- 195), UGC07232 (v = 69 +- 31), UGC07577 (v = 34 +- 41), UGC08837 (v = 125 +- 66)
+all 79                : median v/r_c = 28.7 km/s/kpc, median Sigma = 144 Msun/pc^2, ML slope b = 0.95 +- 0.19 (N = 79)
+without these 7       : median v/r_c = 29.0 km/s/kpc, median Sigma = 146 Msun/pc^2, ML slope b = 1.09 +- 0.15 (N = 72)
+
+(30) distance and angular core size
+log(v/r_c) against distance D: Spearman r = -0.25 (p = 0.024)
+log(v/r_c) against angular core radius r_c/D: Spearman r = -0.37 (p = 0.001)
+distance: median 8.8 Mpc (16-84% 4.0-33.2); angular core radius: median 38 arcsec (16-84% 18-113)
+median v/r_c: nearer half 29.2, farther half 27.1 km/s/kpc
+without the 9 galaxies with r_c/D < 15 arcsec: median v/r_c = 28.2, ML slope b = 0.99 +- 0.22 (N = 70)
+without the 31 galaxies with r_c/D < 30 arcsec: median v/r_c = 25.9, ML slope b = 0.82 +- 0.24 (N = 48)
+
+(33) fits with the SPARC errors alone (no floor)
+ML slope b = 0.96 +- 0.18, intrinsic scatter 0.26 dex; median v/r_c = 28.4 km/s/kpc (with the floor: b = 0.95 +- 0.19, 0.26 dex, 28.7)
+
+(13) observed median v/r_c on the galaxies each halo model keeps
+CDM            N = 72: predicted median 47.1, observed median on the same galaxies 28.5 (all 79: 28.7)
+SIDM_1_cm2/g   N = 74: predicted median 32.6, observed median on the same galaxies 28.2 (all 79: 28.7)
+SIDM_3_cm2/g   N = 70: predicted median 28.4, observed median on the same galaxies 28.2 (all 79: 28.7)
+full_core      N = 71: predicted median 25.4, observed median on the same galaxies 28.3 (all 79: 28.7)
+Readp16        N = 72: predicted median 26.8, observed median on the same galaxies 28.2 (all 79: 28.7)

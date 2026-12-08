@@ -1,0 +1,6 @@
+TIS epochs (Iliev & Shapiro 2001) for the P18 Burkert halos of the 79 SPARC dwarfs, against our clock
+TIS collapse redshift: 16/50/84% = 1.25 / 2.19 / 4.54  (range 0.30-7.17; 0 galaxies would collapse in the future)
+our end of core growth (median spin): 16/50/84% = 0.30 / 0.66 / 1.56  (4 without a solution)
+cosmic time [Gyr]: TIS median 2.94, ours median 7.41; per galaxy t_ours/t_TIS 16/50/84% = 2.20 / 2.76 / 3.34 (N = 75)
+rank correlation of the two epochs: 0.92
+TIS v_max [km/s] median 65.5, r_max [kpc] median 8.72

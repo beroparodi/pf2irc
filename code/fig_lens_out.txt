@@ -1,0 +1,5 @@
+bin: fitted v (ours) [km/s], v (flat), log M200c (DK14 with outer term); chi2 ours / flat / DK14
+bin 1: 145.4, 132.3, 11.88; chi2 5.5 / 3.3 / 6.3 (10 radii)
+bin 2: 179.8, 169.5, 12.17; chi2 7.3 / 14.0 / 8.3 (10 radii)
+bin 3: 209.3, 199.4, 12.37; chi2 4.6 / 4.1 / 9.8 (10 radii)
+bin 4: 248.0, 238.4, 12.58; chi2 10.7 / 5.6 / 12.9 (10 radii)

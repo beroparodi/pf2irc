@@ -1,0 +1,3 @@
+SIDM with baryons, denser branch of the matching preferred (cored branch from sidm_baryons_pred.csv)
+SIDM 1 cm2/g: denser branch N = 74, median v/r_c = 32.6 (cored branch: N = 74, 32.6; observed 28.7); galaxies whose v/r_c changes by more than 2%: 0
+SIDM 3 cm2/g: denser branch N = 70, median v/r_c = 28.4 (cored branch: N = 70, 28.4; observed 28.7); galaxies whose v/r_c changes by more than 2%: 0
