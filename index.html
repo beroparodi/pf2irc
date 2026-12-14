@@ -100,10 +100,11 @@ footer code{font-family:var(--mono);font-size:12px}
       <button id="setv" type="button">Take v from galaxy</button>
       <button id="setn" type="button">Take n from galaxy</button>
       <button id="solve" type="button">Solve end of growth</button>
+      <button id="best" type="button">Best fit</button>
     </div>
     <div id="score" class="score" aria-live="polite"></div>
     <p class="hint" id="obs"></p>
-    <p class="hint">The galaxy’s fitted v and r<sub>c</sub> follow the chosen n. z<sub>acc</sub> in the list is for λ = 0.035, ε = 0 and the current n. “Solve” finds the redshift at which growth must end, for the current λ and ε, to give the galaxy’s fitted core. ~ before n: not constrained (error above 1 or at a bound of the fit); the paper uses the 49 constrained values.</p>
+    <p class="hint">Each galaxy opens at its best fit: v from the galaxy, the median spin λ = 0.035, ε = 0, and the end of growth that gives its fitted core (where even growth ending today leaves the core too small, growth ends today and a net gain ε after growth makes up the rest). “Best fit” returns there after you have tried other values. The galaxy’s fitted v and r<sub>c</sub> follow the chosen n. z<sub>acc</sub> in the list is for λ = 0.035, ε = 0 and the current n. “Solve” finds the redshift at which growth must end, for the current λ and ε, to give the galaxy’s fitted core. ~ before n: not constrained (error above 1 or at a bound of the fit); the paper uses the 49 constrained values.</p>
     <p class="hint">Read z<sub>acc</sub> with care: the assumed spin, a spin term not stored in the core, a profile with n = 1.76, or a core that keeps growing after growth ends move the median epoch within z ≈ 0.3–1.1, and the predicted spin dependence of the core is not seen in the data (paper, Secs. VI C and VI D).</p>
   </section>
   <div class="plots">
@@ -302,15 +303,27 @@ function draw(){
   drawClock(g,r);
   $('obs').textContent=`${g.name}: fitted v = ${g.v.toFixed(1)} km/s and r_c = ${g.rc.toFixed(2)} kpc at n = ${S.n.toFixed(2)}; its own best n = ${g.nbest.toFixed(2)}${g.sn!=null&&g.sn<5?' ± '+g.sn.toFixed(2):''}. Growth must end where the model core reaches the fitted r_c.`;
 }
+// best fit of the model to the selected galaxy at the current n: v from the galaxy, median spin, eps = 0, and the
+// end of growth that reproduces the fitted core; if even growth ending today leaves the core too small, growth ends
+// today and a net gain eps after growth (within the slider range) makes up the rest. Returns a note or ''.
+function bestFit(){const g=GALS[S.g];S.v=g.v;S.lam=0.035;S.eps=0;const st=solve();
+  if(st==='too large')return' — the core is too small even for growth ending at z = 6.';
+  if(st!=='too small')return'';
+  S.z=0;const f=e=>today(S.v,S.lam,0,e).rc-g.rc,EMAX=0.02;
+  if(f(EMAX)<0){S.eps=EMAX;return' — even growth ending today with ε = 0.02 leaves the core too small.';}
+  let a=0,b=EMAX;for(let i=0;i<60;i++){const m=(a+b)/2;(f(m)<0)?a=m:b=m;}S.eps=(a+b)/2;
+  return` — growth ending today leaves the core too small; best fit with a net gain ε = ${S.eps.toFixed(4)} after growth.`;}
+function showBest(){const nt=bestFit();syncInputs();draw();if(nt)$('score').textContent+=nt;}
 function solve(){const g=GALS[S.g];const f=z=>today(S.v,S.lam,z,S.eps).rc-g.rc;if(f(0)<0){S.z=0;return'too small';}if(f(6)>0){S.z=6;return'too large';}let a=0,b=6;for(let i=0;i<60;i++){const m=(a+b)/2;(f(m)>0)?a=m:b=m;}S.z=(a+b)/2;return'ok';}
 for(const k of['v','lam','z','eps'])$(k).addEventListener('input',e=>{S[k]=+e.target.value;draw();});
 let nTimer=null;
 $('n').addEventListener('input',e=>{S.n=+e.target.value;setProfile(S.n);const g=GALS[S.g],f=gfit(g,S.n);g.v=f.v;g.rc=f.rc;g.erc=f.erc;draw();clearTimeout(nTimer);nTimer=setTimeout(()=>{refreshGals();fillList();},150);});
-sel.addEventListener('change',e=>{if(e.target.value==='')return;S.g=+e.target.value;S.v=GALS[S.g].v;syncInputs();draw();});
+sel.addEventListener('change',e=>{if(e.target.value==='')return;S.g=+e.target.value;showBest();});
+$('best').addEventListener('click',showBest);
 $('setv').addEventListener('click',()=>{S.v=GALS[S.g].v;syncInputs();draw();});
 $('setn').addEventListener('click',()=>{S.n=Math.min(2.6,Math.max(1.2,Math.round(GALS[S.g].nbest*100)/100));setProfile(S.n);refreshGals();S.v=GALS[S.g].v;fillList();syncInputs();draw();});
 $('solve').addEventListener('click',()=>{const st=solve();syncInputs();draw();if(st==='too small')$('score').textContent+=' — even growth ending today leaves the core too small; raise λ or ε.';if(st==='too large')$('score').textContent+=' — the core is too large even for growth ending at z = 6; lower λ or ε.';});
-refreshGals();fillList();syncInputs();draw();
+refreshGals();fillList();showBest();
 addEventListener('resize',draw);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

@@ -9,7 +9,7 @@ Section, figure, table and equation numbers below refer to the paper as submitte
 ## Grow a Dwarf Galaxy (interactive)
 
 Open **https://beroparodi.github.io/pf2irc/** in any browser, or download `index.html` and open it locally (no installation needed).
-Set the flat speed *v*, the spin λ, the redshift at which growth ends, the feedback ε and the profile exponent *n*, and grow any of the 79 SPARC dwarfs of the paper. A clock dial shows when growth ends: cosmic time and redshift on the rim, the core gradient *v*/*r*<sub>c</sub> on the face, one hand for the model and one for the chosen galaxy, and the range of the 79 dwarfs (Secs. V A and VI C).
+Set the flat speed *v*, the spin λ, the redshift at which growth ends, the feedback ε and the profile exponent *n*, and grow any of the 79 SPARC dwarfs of the paper. Each galaxy opens at its best fit (its own *v*, the median spin, ε = 0 and the end of growth that gives its fitted core), from which other values can be tried; the button “Best fit” returns there. A clock dial shows when growth ends: cosmic time and redshift on the rim, the core gradient *v*/*r*<sub>c</sub> on the face, one hand for the model and one for the chosen galaxy, and the range of the 79 dwarfs (Secs. V A and VI C).
 
 ## Code (`code/`)
 
