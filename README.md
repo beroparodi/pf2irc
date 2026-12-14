@@ -2,7 +2,7 @@
 
 Code, data and the interactive tool accompanying
 
-> B. R. Parodi, *Growing a dwarf galaxy analytically: from a primordial fluctuation to its rotation curve*, in preparation for Phys. Rev. D
+> B. R. Parodi, *Growing a dwarf galaxy analytically: from a primordial fluctuation to its rotation curve*, submitted to Phys. Rev. D (14 Dec 2026)
 
 Section, figure, table and equation numbers below refer to the paper as submitted to Physical Review D (version of 14 December 2026); "SM" is its Supplemental Material (Secs. S1–S12, Figs. S1–S5, Tables S1–S5). Versions up to 1.3.3 of this repository accompanied an earlier, longer version of the paper, and comments inside some of the older scripts still use its numbering (Sect. 5.3, App. F, ...); the tables below give the numbering of the PRD paper.
 
