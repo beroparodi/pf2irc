@@ -19,4 +19,4 @@ End of growth this scaling gives for the lensing disks (M ~ v^3 t; iterated):
   v = 140 km/s: M = 1.0e+12 Msun, end at z = 0.51
   v = 190 km/s: M = 2.6e+12 Msun, end at z = 0.47
   v = 240 km/s: M = 5.4e+12 Msun, end at z = 0.43
-(lensing_stacks_out.txt: fronts frozen at z_end with nothing beyond give chi2 = 31.8, 45.7, 63.3 for z_end = 0, 0.3, 0.6)
+(lensing_stacks_out.txt: fronts frozen at z_end with nothing beyond give chi2 = 32.1, 41.8, 50.6 for z_end = 0, 0.3, 0.6)

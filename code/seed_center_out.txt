@@ -1,0 +1,12 @@
+inner slope beta = 0.0: eps/f = 0.400
+inner slope beta = 0.2: eps/f = 0.318
+singular seed: median v/r_c = 28.7 read at z_end = 0.64
+f =  0.50% at the end of growth (eps = 0.0020): core x1.137 at z_end = 0.64; median read at z_end = 0.77
+f =  1.00% at the end of growth (eps = 0.0040): core x1.268 at z_end = 0.64; median read at z_end = 0.90
+f =  2.00% at the end of growth (eps = 0.0080): core x1.513 at z_end = 0.64; median read at z_end = 1.15
+f =  2.25% at the end of growth (eps = 0.0090): core x1.572 at z_end = 0.64; median read at z_end = 1.22
+f =  5.00% at the end of growth (eps = 0.0200): core x2.178 at z_end = 0.64; median read at z_end = 1.82
+f = 10.00% at the end of growth (eps = 0.0400): core x3.161 at z_end = 0.64; median read at z_end = 2.70
+fixed central mass, f = 0.5% at z = 0.5: v/r_c = 21.8 (z = 0.5), 56.0 (z = 2); rise 2.57 (singular seed 3.32); median read at z_end = 0.80
+fixed central mass, f = 1.0% at z = 0.5: v/r_c = 19.7 (z = 0.5), 44.0 (z = 2); rise 2.24 (singular seed 3.32); median read at z_end = 1.01
+fixed central mass, f = 2.0% at z = 0.5: v/r_c = 16.6 (z = 0.5), 31.8 (z = 2); rise 1.91 (singular seed 3.32); median read at z_end = 1.63

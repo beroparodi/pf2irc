@@ -545,8 +545,8 @@ _cL, _Kx = 9.640, 1 + 1.5*np.pi
 _fr = lambda t: t/(1 + _cL*LAM3*(t/GYR)**2/_Kx**2)
 _tC = np.linspace(TACC, 13.5, 100)
 a.plot(_tC, RBF*_fr(_tC)/_fr(TACC), c=C2, lw=1.3, ls="--")
-a.text(13.3, RBF*_fr(13.3)/_fr(TACC)+5, "later accretion", fontsize=7.5, color=C2, ha="right", va="bottom")
-report(f"Fig. 1: front with later accretion from beyond the seed: {RBF*_fr(13.47)/_fr(TACC):.0f} kpc today (seed alone: {RBF:.1f} kpc)")
+a.text(13.3, RBF*_fr(13.3)/_fr(TACC)+5, "seed-like infall continued", fontsize=7.5, color=C2, ha="right", va="bottom")
+report(f"Fig. 1: front if seed-like infall continued beyond the seed: {RBF*_fr(13.47)/_fr(TACC):.0f} kpc today (seed alone: {RBF:.1f} kpc)")
 a.plot([tta_e], [Rta(MTOT)], "o", c=C5, ms=5); a.plot([TACC], [RBF], "o", c=C2, ms=5)
 a.annotate("edge turns around", (tta_e, Rta(MTOT)), (tta_e+0.6, Rta(MTOT)+16), fontsize=8, color=C5, ha="left",
            arrowprops=dict(arrowstyle="-", color=C5, lw=0.6))

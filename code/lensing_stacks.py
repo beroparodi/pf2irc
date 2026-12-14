@@ -6,28 +6,48 @@ Data: Table 1 of T. Mistele et al., Astrophys. J. Lett. 969, L3 (2024), machine-
 (lensing_data/apjlad54b0t1_mrt.txt, open access): circular speeds from weak lensing of isolated KiDS galaxies,
 stacked in four bins of baryonic mass, for late types (LTG), early types (ETG) and both (All).
 Their radii assume H0 = 73; we rescale them to H0 = 70 (R x 73/70); the circular speeds do not depend on H0.
-Fit range 50 kpc - 1 Mpc (inside 50 kpc the lenses are not point masses); errors: statistical and systematic
-in quadrature; the covariances between radii are not in the table (Mistele et al. offer them on request), so chi2
-compares models but is not a probability.
+Fit range 50 kpc - 1 Mpc (inside 50 kpc the lenses are not point masses). Errors: the covariance matrices of the
+statistical errors between radii, provided by T. Mistele (MPCDF DataShare, Dec 2026; lensing_data/covariance/, one file
+per sample and mass bin; the early-type files are numbered from the second mass bin), plus the published systematic
+errors on the diagonal, C = C_stat + diag(sys^2), so that chi2 = r^T C^-1 r. Without the covariance files the code
+falls back to the published errors in quadrature (diagonal), as in earlier versions. The diagonal results are printed
+for comparison, and a variant with the systematic errors fully correlated within a bin as a check.
 Model: R_b grows in proportion to v (Eq. 8), so its curve in units of v and R/v is the same for every galaxy
 (outer_curve.py). The core and the front of the seed stop growing when the seed is used up (z = 0.6 for the dwarfs);
 afterward less bound matter keeps arriving and halts outside the seed's front: (i) the LCDM amount, 35% more mass by
 today (ours_seed_lcdm; the solid curve of Fig. 7, upper panel), with the seed used up at z = 0.6 or at the epoch LCDM assembly gives these
 disks (tacc_mass.py); (ii) nothing after the seed: flat to the front, Keplerian beyond; (iii) for comparison,
 accretion at the seed's energy until today, i.e. a seed not yet used up. One free speed v per mass bin, as for a flat
-line. Also: chi2 for fronts frozen at other epochs, v/r_c of a core still growing today, and CDM halos (NFW with the
+line. (iv) The surroundings: the LCDM halo of lensing_lcdm.py carries the outer term of Diemer & Kravtsov (2014),
+the infalling matter and the neighbors of an average halo; for a like-for-like comparison our curve gets the same term
+(outer_curve.ours_surroundings: the matter halted by today plus that term; the infall beyond today's front is then part
+of the term). Also printed: chi2 inside and beyond 300 kpc, bin by bin, for the flat line and our curve without and
+with the surroundings (the lowest mass bin of all lenses has no separate stack of early types in the table).
+Also: chi2 for fronts frozen at other epochs, v/r_c of a core still growing today, and CDM halos (NFW with the
 Dutton & Maccio concentration or a free one; generalized NFW with a free inner slope) fitted the same way (Sec. VII E).
 """
 import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.optimize import minimize
 from scipy.special import hyp2f1
-from outer_curve import ours_continuing, ours_ended, ours_seed_lcdm
+from outer_curve import ours_continuing, ours_ended, ours_seed_lcdm, ours_surroundings
 from sidm_compare import c200_DM14, Hz, G
 
 FILE = "lensing_data/apjlad54b0t1_mrt.txt"
 
-def read(fn=FILE):
+COVDIR = "lensing_data/covariance"
+SYS_MODE = "diagonal"           # systematic errors: "diagonal" (adopted) or "correlated" (fully correlated within a bin)
+
+def _cov_file(smp, b):
+    import os
+    name = {"All": "all", "LTG": "LTG", "ETG": "ETG"}[smp]
+    j = b - 1 if smp == "ETG" else b                  # early types: files numbered from the second mass bin
+    f = os.path.join(COVDIR, f"{name}-massbin{j}")
+    return (f + ".csv", f + "-covariance.csv") if os.path.exists(f + "-covariance.csv") else None
+
+def read(fn=FILE, cov=True):
+    """(R [kpc, H0 = 70], v_c [km/s], errors) per (sample, bin) inside 50 kpc - 1 Mpc; errors are the full covariance
+    matrix (2-D) if the covariance files are present and cov is True, else the diagonal errors (1-D)."""
     data = {}
     for l in open(fn):
         if l[:3] not in ("All", "LTG", "ETG") or "not split" in l: continue
@@ -39,11 +59,30 @@ def read(fn=FILE):
     for k, d in data.items():
         d = np.array(d); m = (d[:, 0] > 50) & (d[:, 0] < 1100)
         out[k] = (d[m, 0], d[m, 1], np.hypot(d[m, 2], d[m, 3]))
+        files = _cov_file(*k) if cov else None
+        if files:
+            a = np.loadtxt(files[0], delimiter=",", skiprows=1); C = np.loadtxt(files[1], delimiter=",")
+            assert len(a) == len(d) and np.allclose(a[:, 1], d[:, 1], atol=0.01) and np.allclose(np.sqrt(np.diag(C)), d[:, 2], atol=0.01)
+            sys_ = d[m, 3]; Cs = C[np.ix_(m, m)]
+            Ct = Cs + (np.outer(sys_, sys_) if SYS_MODE == "correlated" else np.diag(sys_**2))
+            out[k] = (d[m, 0], d[m, 1], Ct)
     return out
 
+def select(entry, m):
+    """The radii m of one stack; for a covariance matrix, its submatrix (the marginal covariance)."""
+    R, Vd, s = entry
+    return R[m], Vd[m], (s[np.ix_(m, m)] if np.ndim(s) == 2 else s[m])
+
+def chi2(r, s):
+    """r^T C^-1 r for a covariance matrix s, or sum (r/s)^2 for diagonal errors s."""
+    return float(r @ np.linalg.solve(s, r)) if np.ndim(s) == 2 else float(np.sum((r/s)**2))
+
+def err(s):
+    """The diagonal errors (for weights and plotting)."""
+    return np.sqrt(np.diag(s)) if np.ndim(s) == 2 else s
+
 def fit(R, Vd, s, shape):
-    w = 1/s**2
-    r = minimize_scalar(lambda v: np.sum(w*(Vd - v*shape(R, v))**2), bounds=(50, 400), method="bounded")
+    r = minimize_scalar(lambda v: chi2(Vd - v*shape(R, v), s), bounds=(50, 400), method="bounded")
     return r.x, r.fun
 
 # End of core growth of the lensing disks if it followed LCDM assembly calibrated on the dwarfs' clocks
@@ -54,7 +93,9 @@ SHAPES = {"flat": lambda R, v: np.ones_like(R),
           "seed used up at z=0.6, later LCDM accretion": lambda R, v: ours_seed_lcdm(R, v, 0.6)[0],
           "seed used up at the LCDM epoch, later accretion": lambda R, v: ours_seed_lcdm(R, v, z_lcdm(v))[0],
           "seed used up at z=0.6, nothing after": lambda R, v: ours_ended(R, v)[0],
-          "accretion at the seed's energy until today": lambda R, v: ours_continuing(R, v)[0]}
+          "accretion at the seed's energy until today": lambda R, v: ours_continuing(R, v)[0],
+          "seed used up at the LCDM epoch, with surroundings": lambda R, v: ours_surroundings(R, v, z_lcdm(v))[0]}
+OURS, SURR = "seed used up at the LCDM epoch, later accretion", "seed used up at the LCDM epoch, with surroundings"
 REF = "seed used up at z=0.6, later LCDM accretion"     # the solid curve of Fig. 7, upper panel
 
 def gnfw(R, V200, g, c=None):
@@ -72,16 +113,17 @@ HALOS = {"NFW, CDM concentration (1 parameter)": (lambda p, R: gnfw(R, p[0], 1.0
          "gNFW, free slope and concentration (3)": (lambda p, R: gnfw(R, p[0], p[1], p[2]), [(50, 600), (0, 1.95), (1, 40)])}
 
 def fit_halo(R, Vd, s, f, bnds):
-    w = 1/s**2; best = None
+    w = 1/err(s)**2; best = None
     for m in (0.5, 0.25, 0.75, 0.95, 0.05):
         p0 = [lo + m*(hi - lo) for lo, hi in bnds]; p0[0] = np.sum(w*Vd)/np.sum(w)
-        r = minimize(lambda p: np.sum(w*(Vd - f(p, R))**2), p0, bounds=bnds, method="L-BFGS-B")
+        r = minimize(lambda p: chi2(Vd - f(p, R), s), p0, bounds=bnds, method="L-BFGS-B")
         if best is None or r.fun < best.fun: best = r
     return best.x, best.fun
 
 # Published errors of radially averaged speeds (Mistele et al. 2024, Table 2, late types, statistical; R < 300 kpc and
 # R < 1000 kpc) against an independent combination of the same radial points: the ratio measures the correlation between
-# radii, for which the table gives no covariance (Sec. VII E: correlated errors would divide all chi2 by about two).
+# radii, for which the table gives no covariance. This estimate (chi2 / 2) preceded the covariances and is kept only for
+# comparison: the covariances leave chi2 of the late types nearly unchanged and shrink the differences by about 40%.
 PUB_VFLAT_ERR = {300: [11.9, 13.6, 11.9, 15.9], 1000: [10.4, 12.1, 10.1, 12.8]}
 
 def correlation_factor():
@@ -118,11 +160,23 @@ if __name__ == "__main__":
                 line += f"\n    {k:46s} v = {v:5.1f} km/s, chi2 = {c:5.1f}{extra}"
             rep(line)
         rep(f"total over {n} points: " + ", ".join(f"{k}: {c:.1f}" for k, c in tot.items()))
+    rep("\nchi2 bin by bin, fit over 50 kpc - 1 Mpc; then, with that fit, chi2 of the radii inside 300 kpc (< 320 kpc) and"
+        "\nbeyond, each with its own (marginal) covariance, so the two need not add up; flat / ours / ours with surroundings:")
+    for smp in ("LTG", "All", "ETG"):
+        for b in range(1, 5):
+            if (smp, b) not in d: continue
+            R, Vd, s = d[(smp, b)]; m = R < 320; tot, ins, bey = [], [], []
+            for k in ("flat", OURS, SURR):
+                v, c = fit(R, Vd, s, SHAPES[k]); r = Vd - v*SHAPES[k](R, v)
+                Ri, _, si = select(d[(smp, b)], m); Ro, _, so = select(d[(smp, b)], ~m)
+                tot.append(c); ins.append(chi2(r[m], si)); bey.append(chi2(r[~m], so))
+            f = lambda a: " / ".join(f"{x:4.1f}" for x in a)
+            rep(f"{smp} bin {b}: total {f(tot)}; inside ({m.sum()} radii) {f(ins)}; beyond ({(~m).sum()} radii) {f(bey)}")
     rep("\nLate types, data at the outermost radius relative to the mean inside 300 kpc:")
     for b in range(1, 5):
-        R, Vd, s = d[("LTG", b)]; i = R < 320; w = 1/s[i]**2; vin = np.sum(w*Vd[i])/np.sum(w)
-        rep(f"bin {b}: v_in = {vin:5.1f} km/s, at {R[-1]:.0f} kpc: {Vd[-1]/vin:.2f} +- {s[-1]/vin:.2f}")
-    rep("\nLate types, CDM halos fitted the same way (chi2 over 40 points; fitted parameters per mass bin):")
+        R, Vd, s = d[("LTG", b)]; e = err(s); i = R < 320; w = 1/e[i]**2; vin = np.sum(w*Vd[i])/np.sum(w)
+        rep(f"bin {b}: v_in = {vin:5.1f} km/s, at {R[-1]:.0f} kpc: {Vd[-1]/vin:.2f} +- {e[-1]/vin:.2f}")
+    rep("\nLate types, CDM halos fitted the same way (chi2 over 40 points, with the covariance; fitted parameters per mass bin):")
     for k, (f, bnds) in HALOS.items():
         tot = 0; P = []
         for b in range(1, 5):
@@ -145,7 +199,43 @@ if __name__ == "__main__":
         ell = recipe.L3*Rb**2/73.0**2; y = Rb/rc_f
         g = (1 - 3*lam**2)*(y + 0.25) - (y + 0.25*np.log(y) + recipe.CE + 2*ell*y/3)
         rep(f"core frozen at z = 0.64, front grown to z = {zz:.1f} (R_b = {Rb:.0f} kpc for v = 73, y = {y:.1f}): eps = {g/(y + 0.25):+.4f}")
+    # the lensing bins against our sample (Sec. VII E): baryonic masses of our dwarfs from Lelli et al. (2016, BTFR
+    # table; only galaxies with a measured flat speed), speeds from our fits
+    import csv
+    names = [r["name"] for r in csv.DictReader(open("sparc_data/sparc79_fits.csv"))]
+    vs = np.array([float(r["v"]) for r in csv.DictReader(open("sparc_data/sparc79_fits.csv"))])
+    mb = {}
+    for l in open("sparc_data/BTFR_Lelli2016a.mrt"):
+        p = l.split()
+        if len(p) > 4 and p[0] in names:
+            try: mb[p[0]] = float(p[4])
+            except ValueError: pass
+    m = np.array(list(mb.values()))
+    rep(f"\nOur dwarfs against the lensing bins (log Mb = 9.0-10.5, 10.5-10.8, 10.8-11.1, 11.1-11.5): {len(m)} of 79 with "
+        f"SPARC baryonic masses, log Mb median {np.median(m):.2f}, range {m.min():.2f}-{m.max():.2f}, {((m >= 9) & (m < 10.5)).sum()} "
+        f"inside the lowest bin; v median {np.median(vs):.0f}, maximum {vs.max():.0f} km/s, {(vs > 110).sum()} above 110 km/s; "
+        "flat speeds of the lowest bin: " + ", ".join(f"{smp} {fit(*d[(smp, 1)], SHAPES['flat'])[0]:.0f}" for smp in ("LTG", "All")) + " km/s")
     cf = correlation_factor()
     rep("\nCorrelation between radii: published error of averaged speeds / independent combination = "
-        + ", ".join(f"{x:.2f}" for x in cf) + f" (mean {cf.mean():.2f}); with errors x {CORR} all chi2 / {CORR**2:.2f}")
+        + ", ".join(f"{x:.2f}" for x in cf) + f" (mean {cf.mean():.2f}); estimate before the covariances: chi2 / {CORR**2:.2f}")
+    # with and without the covariances, and with the systematic errors fully correlated within a bin
+    dd = read(cov=False); SYS_MODE = "correlated"; dc = read(); SYS_MODE = "diagonal"
+    rep("\nTotals over 50 kpc - 1 Mpc: covariance (adopted) | diagonal errors (before) | systematics fully correlated:")
+    for smp in ("LTG", "All", "ETG"):
+        for k in ("flat", OURS, SURR, REF, "seed used up at z=0.6, nothing after"):
+            t = [sum(fit(*D[(smp, b)], SHAPES[k])[1] for b in range(1, 5) if (smp, b) in D) for D in (d, dd, dc)]
+            npt = sum(len(d[(smp, b)][0]) for b in range(1, 5) if (smp, b) in d); nb = sum((smp, b) in d for b in range(1, 5))
+            from scipy.stats import chi2 as _c2
+            rep(f"{smp} {k:48s} {t[0]:6.1f} (p = {_c2.sf(t[0], npt - nb):.3f}, {npt - nb} dof) | {t[1]:6.1f} | {t[2]:6.1f}")
+    for smp in ("LTG", "All"):
+        t = [[fit(*D[(smp, 1)], SHAPES[k])[1] for k in ("flat", OURS, SURR)] for D in (d, dd)]
+        from scipy.stats import chi2 as _c2
+        rep(f"{smp} bin 1 (p for 9 dof: " + " / ".join(f"{_c2.sf(x, 9):.2f}" for x in t[0]) + ")")
+        rep(f"{smp} bin 1, flat / ours / ours with surroundings: covariance {t[0][0]:.1f} / {t[0][1]:.1f} / {t[0][2]:.1f};"
+            f" diagonal {t[1][0]:.1f} / {t[1][1]:.1f} / {t[1][2]:.1f}")
+    for smp in ("LTG", "All", "ETG"):
+        for b in range(1, 5):
+            if (smp, b) not in d: continue
+            C = d[(smp, b)][2]; e = err(C); cr = C/np.outer(e, e)
+            rep(f"{smp} bin {b}: correlation of neighbouring radii {np.mean(np.diag(cr, 1)):.2f}, of radii two apart {np.mean(np.diag(cr, 2)):.2f}")
     open("lensing_stacks_out.txt", "w").write("\n".join(out) + "\n")

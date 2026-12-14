@@ -93,7 +93,7 @@ for lab, kw in variants:
 # The unrelaxed layer enters with either sign (Table 2): eps = -0.009, 0, +0.009. A net loss of 0.009 has no
 # P18 solution at early epochs (Sect. 5.4); such combinations are counted separately.
 for EPS in ((0.0, 0.009), (-0.009, 0.0, 0.009)):
-    ys, zs, v2, v3, nos2 = [], [], [], [], 0
+    ys, zs, v2, v3, nos2, rise = [], [], [], [], 0, []
     for k in (2/3, 1.0):
         for s_ in (0, 1):
             for eps in EPS:
@@ -101,13 +101,17 @@ for EPS in ((0.0, 0.009), (-0.009, 0.0, 0.009)):
                     kw = dict(k=k, s=s_, eps=eps, n=n)
                     ys.append(vrc_model(0.5, **kw)[1]); zs.append(z_end(**kw))
                     a2, a3 = vrc_model(2, **kw)[0], vrc_model(3, **kw)[0]
-                    if np.isfinite(a2): v2.append(a2)
+                    if np.isfinite(a2):
+                        v2.append(a2); rise.append(a2/vrc_model(0.5, **kw)[0])
                     else: nos2 += 1
                     if np.isfinite(a3): v3.append(a3)
     ys, zs = np.array(ys), np.array(zs)
     print(f"envelope (k = 2/3 or 1, s = 0 or 1, eps in {EPS}, n = 2 or 1.76; {len(ys)} combinations): "
           f"y(z=0.5) = {np.nanmin(ys):.0f}-{np.nanmax(ys):.0f}, z_end = {np.nanmin(zs):.2f}-{np.nanmax(zs):.2f}; "
           f"v/r_c at z=2: {min(v2):.0f}-{max(v2):.0f} ({nos2} without P18 solution), at z=3: {min(v3):.0f}-{max(v3):.0f}")
+    print(f"  rise of v/r_c from z = 0.5 to 2 over these combinations: {min(rise):.2f}-{max(rise):.2f} "
+          f"(nominal {vrc_model(2)[0]/vrc_model(0.5)[0]:.2f}); the combination with the highest level at z = 2 "
+          f"rises by {rise[int(np.argmax(v2))]:.2f}")
 print(f"nominal v/r_c at z = 2 and 3: {vrc_model(2)[0]:.0f}, {vrc_model(3)[0]:.0f}")
 for f in (0.5, 2/3, 1.5, 2.0):                 # the factor-two uncertainty of the absolute core
     z = brentq(lambda z: f * vrc_model(z)[0] - VRC_OBS, 1e-4, 10) if f * vrc_model(1e-4)[0] < VRC_OBS else 0.0

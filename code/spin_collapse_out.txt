@@ -1,0 +1,8 @@
+no spin: t_halt = 5.712388 (1 + 3pi/2 = 5.712389), infall speed at halting = 1.000000 v, xi_b = 0.1751
+median spin, lambda = 0.035, j from turnaround: xi_b -0.12%, R_ta -0.000%, infall speed at halting -0.37%
+median spin, lambda = 0.035, j growing as t (TTT): xi_b -0.44%, R_ta +0.153%, infall speed at halting -0.29%
+84th percentile, lambda = 0.0577, j from turnaround: xi_b -0.34%, R_ta -0.000%, infall speed at halting -1.00%
+84th percentile, lambda = 0.0577, j growing as t (TTT): xi_b -1.21%, R_ta +0.418%, infall speed at halting -0.80%
+seed lambda = 0.035: j = 0.099 GM/v, pericentre r_p = 0.0049 GM/v^2 = R_b/204
+lambda = 0.07: j = 0.198 GM/v, pericentre r_p = 0.0198 GM/v^2 = R_b/51
+circular at R_ta/2 (about ten times the seed spin): j = 1.000 GM/v, pericentre r_p = 0.6667 GM/v^2 = R_b/2

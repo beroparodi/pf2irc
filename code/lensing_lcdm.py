@@ -4,8 +4,8 @@ Fig. 7, lower panel).
     python3 lensing_lcdm.py      -> lensing_lcdm_out.txt
 
 Data and fit as in lensing_stacks.py: Table 1 of Mistele et al. (2024), late types, four bins of baryonic mass, radii
-rescaled from H0 = 73 to 70, statistical and systematic errors in quadrature, no covariances (not yet available), one
-free mass per bin. Lensing measures the excess surface density, so the circular speed is that of the mass in excess of
+rescaled from H0 = 73 to 70, errors with the covariance of the statistical errors between radii (Mistele, Dec 2026)
+plus the systematic errors on the diagonal (lensing_stacks.read), one free mass per bin. Lensing measures the excess surface density, so the circular speed is that of the mass in excess of
 the cosmic mean, v_c^2 = G M_exc(<r)/r, and stacking averages v_c^2 over the halo masses in a bin.
 
 Halo (Diemer & Kravtsov 2014, DK14): Delta rho = rho_Einasto(r) f_trans(r) + rho_outer(r), with
@@ -18,7 +18,8 @@ Halo (Diemer & Kravtsov 2014, DK14): Delta rho = rho_Einasto(r) f_trans(r) + rho
 Two bounds for isolated lenses: (i) the orbiting term alone (nothing outside the splashback region), (ii) with the
 outer term of an average halo (lenses no more isolated than average). Stacking: lognormal halo masses with 0.2 dex
 scatter about the fitted mass (also 0 and 0.3). Redshift z = 0 (as for the other halo fits) and 0.3. Fit ranges:
-50 kpc - 1 Mpc, and 50-300 kpc, where the isolation of the lenses is certain (Mistele et al. 2024).
+50 kpc - 1 Mpc, and 50-300 kpc, where the isolation of the lenses is certain (Mistele et al. 2024). Our curve is
+printed without and with the same outer term (outer_curve.ours_surroundings), for a like-for-like comparison.
 """
 import io, contextlib
 import numpy as np
@@ -26,7 +27,7 @@ from scipy.special import gammainc, gamma as Gam
 from scipy.optimize import minimize_scalar, brentq
 with contextlib.redirect_stdout(io.StringIO()):
     import tacc_mass as tm
-    from lensing_stacks import read, fit, SHAPES, gnfw, fit_halo, HALOS
+    from lensing_stacks import read, fit, SHAPES, gnfw, fit_halo, HALOS, chi2, select, err
 from sidm_compare import c200_DM14, G
 
 H0, Om = 0.07, 0.3                                   # km/s/kpc
@@ -71,8 +72,7 @@ def vc_stack(R, lgM, z, outer=True, scatter=0.2):
     return np.sqrt(v2)
 
 def fit_lcdm(R, Vd, s, z, outer, scatter):
-    w = 1/s**2
-    f = lambda lg: np.sum(w*(Vd - vc_stack(R, lg, z, outer, scatter))**2)
+    f = lambda lg: chi2(Vd - vc_stack(R, lg, z, outer, scatter), s)
     r = minimize_scalar(f, bounds=(11.0, 14.5), method="bounded", options={"xatol": 1e-3})
     return r.x, r.fun
 
@@ -81,12 +81,13 @@ if __name__ == "__main__":
     def rep(s): print(s); out.append(s)
     d = read()
     ours = "seed used up at the LCDM epoch, later accretion"
-    rep("Late types, chi2 with one free parameter per mass bin (errors without correlations)")
+    rep("Late types, chi2 with one free parameter per mass bin (covariance between radii; see lensing_stacks.py)")
     for rmax in (1100.0, 320.0):
-        sub = {b: tuple(a[d[("LTG", b)][0] < rmax] for a in d[("LTG", b)]) for b in range(1, 5)}
+        sub = {b: select(d[("LTG", b)], d[("LTG", b)][0] < rmax) for b in range(1, 5)}
         n = sum(len(sub[b][0]) for b in sub)
         rep(f"\n=== fit range 50 kpc - {'1 Mpc' if rmax > 1000 else '300 kpc'} ({n} points) ===")
-        for k in ("flat", ours, "seed used up at z=0.6, later LCDM accretion", "seed used up at z=0.6, nothing after"):
+        for k in ("flat", ours, "seed used up at the LCDM epoch, with surroundings", "seed used up at z=0.6, later LCDM accretion",
+                  "seed used up at z=0.6, nothing after"):
             rep(f"{k:62s} chi2 = {sum(fit(*sub[b], SHAPES[k])[1] for b in sub):6.1f}")
         f, bnds = HALOS["NFW, CDM concentration (1 parameter)"]
         rep(f"{'NFW, CDM concentration, single mass':62s} chi2 = {sum(fit_halo(*sub[b], f, bnds)[1] for b in sub):6.1f}")
@@ -106,4 +107,30 @@ if __name__ == "__main__":
             f"R200m = {p['R200m']:.0f} kpc, r_t = {p['rt']:.0f} kpc; v_c at 100/300/1000 kpc = "
             + "/".join(f"{x:.0f}" for x in vc_stack(Rt, lg, 0.0, True)) + " km/s (orbiting only: "
             + "/".join(f"{x:.0f}" for x in vc_stack(Rt, lg, 0.0, False)) + ")")
+    # the heaviest bin at the outermost fitted radius (about 1 Mpc): data of the three samples, and our curve with the
+    # surroundings and the LCDM halo (with outer term, 0.2 dex), both fitted to the late types (Sec. VII E)
+    from outer_curve import ours_surroundings
+    from lensing_stacks import SURR, z_lcdm
+    R4, V4, s4 = d[("LTG", 4)]
+    vo, _ = fit(R4, V4, s4, SHAPES[SURR]); lg4, _ = fit_lcdm(R4, V4, s4, 0.0, True, 0.2)
+    Rl = R4[-1:]
+    rep(f"\nHeaviest bin at R = {Rl[0]:.0f} kpc: data " + ", ".join(f"{smp} {d[(smp, 4)][1][-1]:.0f} +- {err(d[(smp, 4)][2])[-1]:.0f}"
+        for smp in ("LTG", "All", "ETG")) + f" km/s; late-type fits: ours with surroundings v = {vo:.1f}, v_c = "
+        f"{vo*ours_surroundings(Rl, vo, z_lcdm(vo))[0][0]:.0f} km/s = {ours_surroundings(Rl, vo, z_lcdm(vo))[0][0]:.2f} v; "
+        f"LCDM halo {vc_stack(Rl, lg4, 0.0, True, 0.2)[0]:.0f} km/s")
+    # the dwarf of Fig. 7, left: v = 73 km/s, the CDM halo with the same inner P18 speed (V200 = 62 km/s,
+    # outer_curve_out.txt), as NFW and with the infall region and surroundings (z = 0)
+    from outer_curve import nfw_curve, ours_seed_lcdm, ours_surroundings
+    V, V200 = 73.0, 62.0
+    lgM = np.log10(V200**2*(V200/(10*H0))/G)
+    Rd = np.array([20.0, 50.0, 100.0, 150.0, 200.0, 300.0, 1000.0])
+    rep(f"\nDwarf of Fig. 7 (left), v = 73 km/s, CDM halo with the same inner v (log M200c = {lgM:.2f}): v_c/v at "
+        + ", ".join(f"{r:.0f}" for r in Rd) + " kpc")
+    rep("  this model (seed used up at z = 0.6, later infall): " + " ".join(f"{x:.2f}" for x in ours_seed_lcdm(Rd, V, 0.6)[0]))
+    rep("  this model, with the surroundings of an average halo: " + " ".join(f"{x:.2f}" for x in ours_surroundings(Rd, V, 0.6)[0]))
+    rep("  NFW:                                             " + " ".join(f"{x:.2f}" for x in nfw_curve(Rd, V200)[0]/V))
+    for outer in (False, True):
+        for sc in (0.0, 0.2):
+            lab = f"DK14 {'with outer term' if outer else 'orbiting only'}, scatter {sc} dex:"
+            rep(f"  {lab:49s}" + " ".join(f"{x:.2f}" for x in vc_stack(Rd, lgM, 0.0, outer, sc)/V))
     open("lensing_lcdm_out.txt", "w").write("\n".join(out) + "\n")

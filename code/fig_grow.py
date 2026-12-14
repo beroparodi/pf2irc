@@ -18,6 +18,14 @@ Fig. 2    : the clock, read as it is used: the end of core growth t_acc (left ax
             16th and 84th percentile of the halo distribution (lambda = 0.035 exp(-+0.5)) together with that
             error. The choices of Table II are common to all galaxies and shift them together. Squares: the
             predictions for z = 2 and 3. Shaded at the top: growth ending after today. v/r_c is the same for all v.
+            Earlier clocks of the same kind (Sec. I): dashed green, the truncated isothermal sphere (TIS) of Iliev &
+            Shapiro (2001), whose collapse epoch depends only on the central density, read here with the central
+            density of the total matter, rho(0) = (v/r_c)^2/(pi G); diamond with bar: the TIS applied, as they did, to
+            the dark-matter (Burkert) halos that P18 fitted, median and 16-84 % of the 79 dwarfs (tis_epoch.py),
+            drawn at the observed median v/r_c. Top axis: the central density Delta_V/2 of Alam, Bullock & Weinberg
+            (2002), the mean density inside the radius where the curve reaches half its maximum in units of the
+            critical density, 0.5 [V_max/(H0 r_V/2)]^2, which for the P18 profile is a fixed multiple of (v/r_c)^2
+            (h = 0.7). It is not an epoch.
 Uses recipe.py (Sec. V A) and y_band.py (Table II). Units: kpc, km/s; times in Gyr.
 """
 import csv, io, contextlib
@@ -29,6 +37,8 @@ import matplotlib.pyplot as plt
 import recipe as _g
 with contextlib.redirect_stdout(io.StringIO()):          # y_band prints its table on import
     import y_band as yb
+with contextlib.redirect_stdout(io.StringIO()):          # tis_epoch prints (and rewrites) its output on import
+    import tis_epoch as _tis
 
 plt.rcParams.update({"font.size": 8.5, "savefig.bbox": "tight", "figure.dpi": 150})
 C1, C2 = "#1f4e79", "#c0504d"
@@ -73,7 +83,7 @@ ax[2].set_xlabel(r"cosmic time $t$ [Gyr]"); ax[2].set_ylabel(r"$r_c$ [kpc]"); ax
 ax[2].legend(frameon=False, fontsize=7, loc="lower right", handlelength=1.4, handletextpad=0.5); ax[2].set_title(r"core growth, $\lambda=0.035$", fontsize=8.5)
 
 # ---- panel 4: the clock, end of growth against the v/r_c seen today
-fig2, a4 = plt.subplots(figsize=(3.46, 2.7))                # Fig. 2: single column
+fig2, a4 = plt.subplots(figsize=(3.46, 2.7))                # Fig. 2: single column (top axis: Delta_V/2)
 combos = [dict(k=k, s=s, eps=e, n=n) for k in (2/3, 1.0) for s in (0, 1) for e in (0.0, 0.009) for n in (2.0, 1.76)]
 zz = np.concatenate([np.linspace(-0.45, 1, 146), np.linspace(1.01, 25, 400)])   # z < 0: growth ending after today
 TT = np.array([t_of_z(z) for z in zz])
@@ -113,6 +123,29 @@ report(f"clock reading: under each choice of Table II, t_acc(DDO154)/t_acc(NGC29
 for zp in (2, 3):
     a4.plot(yb.vrc_model(zp)[0], t_of_z(zp), "s", ms=3.3, mfc="white", mec="k", mew=0.8, zorder=5)
 a4.text(yb.vrc_model(2)[0]*1.2, t_of_z(2), "predicted", fontsize=7, ha="left", va="center")
+_GK = 4.30091e-6                                             # kpc (km/s)^2 / Msun
+def z_tis_tot(q):                                           # TIS collapse z for rho_0 = (v/r_c)^2/(pi G); -1 if later than today
+    return _tis.z_tis(1.0, q*q/(np.pi*_GK)/0.7790/1e9)[0]   # (r0 cancels; z_tis takes Burkert units, rho_TIS = 0.779 rho_B)
+_zt = np.array([z_tis_tot(q) for q in xg]); _ok = _zt > 0
+a4.plot(xg[_ok], [t_of_z(z) for z in _zt[_ok]], c="#3a7d44", lw=1.2, ls="--")   # labeled along the line below
+_zb = np.percentile(_tis.zt[_tis.zt > 0], [16, 50, 84])     # Burkert (dark-matter) halos of the 79 dwarfs
+_tb = [t_of_z(z) for z in _zb]
+a4.errorbar(p50, _tb[1], yerr=[[_tb[1]-_tb[2]], [_tb[0]-_tb[1]]], fmt="D", ms=3.2, mfc="white", mec="#3a7d44",
+            ecolor="#3a7d44", elinewidth=1.0, capsize=0, zorder=6)
+a4.text(p50*0.88, _tb[1], "TIS, DM halos", fontsize=6.5, color="#2b5e33", ha="right", va="center")
+report("Fig. 2, truncated isothermal sphere with the total central density: " + "; ".join(
+    f"v/r_c = {q}: z = {z_tis_tot(q):.2f}" for q in (15, 20, round(p50, 1), 40, 60)) +
+    f"; applied to the Burkert halos: z 16/50/84 % = {_zb[0]:.2f}/{_zb[1]:.2f}/{_zb[2]:.2f}")
+_xx = np.linspace(1e-4, 60, 600001)                         # P18: V_max and the radius where v_c = V_max/2
+_vc = np.sqrt((_xx*(1-np.exp(-_xx))**2 + 0.25*(1-(1+2*_xx+2*_xx**2)*np.exp(-2*_xx)))/_xx)
+_vm = _vc.max(); _i = int(np.argmax(_vc)); _xh = _xx[:_i][np.argmin(abs(_vc[:_i] - _vm/2))]
+DV2 = 0.5*(_vm/(_xh*0.07))**2                               # Delta_V/2 = DV2 (v/r_c)^2, h = 0.7, v/r_c in km/s/kpc
+_top = a4.secondary_xaxis("top", functions=(lambda q: DV2*np.asarray(q)**2, lambda d: np.sqrt(np.maximum(d, 1e-9)/DV2)))
+_top.set_xticks([1e4, 1e5, 1e6, 1e7, 1e8]); _top.set_xticklabels([r"$10^4$", r"$10^5$", r"$10^6$", r"$10^7$", r"$10^8$"])
+_top.minorticks_off(); _top.tick_params(labelsize=7)
+_top.set_xlabel(r"$\Delta_{V/2}$ of Alam et al.", fontsize=7, labelpad=2)
+report(f"Fig. 2, top axis: P18 V_max = {_vm:.3f} v at x = {_xx[_i]:.2f}, v_c = V_max/2 at x = {_xh:.3f}; Delta_V/2 = {DV2:.0f} (v/r_c)^2 "
+       f"(h = 0.7); median dwarf {DV2*p50**2:.2e}")
 a4.set_xscale("log"); a4.set_yscale("log"); a4.set_xlim(5, 800); a4.set_ylim(0.75, 19)
 a4.set_xticks([10, 30, 100, 300]); a4.set_xticklabels(["10", "30", "100", "300"])
 a4.minorticks_off(); a4.set_yticks([1, 2, 5, 10]); a4.set_yticklabels(["1", "2", "5", "10"])
@@ -121,6 +154,11 @@ a4.set_xlabel(r"$v/r_c$ today [km s$^{-1}$ kpc$^{-1}$]"); a4.set_ylabel(r"end of
 a4r = a4.twinx(); a4r.set_yscale("log"); a4r.set_ylim(a4.get_ylim()); _zt = [0, 0.5, 1, 2, 3, 6]
 a4r.set_yticks([t_of_z(z) for z in _zt]); a4r.set_yticklabels([str(z) for z in _zt]); a4r.minorticks_off()
 a4r.set_ylabel(r"$z_{\rm acc}$", labelpad=1)
+_x1, _x2 = 5.6, 8.0                                         # label the TIS line along its direction (display coordinates)
+_p1, _p2 = a4.transData.transform([(_x1, t_of_z(z_tis_tot(_x1))), (_x2, t_of_z(z_tis_tot(_x2)))])
+_ang = np.degrees(np.arctan2(_p2[1]-_p1[1], _p2[0]-_p1[0]))
+a4.annotate("TIS, total matter", (_x1, t_of_z(z_tis_tot(_x1))), xytext=(2, 3), textcoords="offset points",
+            rotation=_ang, rotation_mode="anchor", fontsize=6.5, color="#2b5e33", ha="left", va="bottom")
 a4.legend(frameon=False, fontsize=7, loc="upper right", bbox_to_anchor=(1.0, 0.89), handlelength=1.4, labelspacing=0.25, borderpad=0.1, borderaxespad=0.2)
 _m = (zz > 0) & (zz < 4)
 report(f"clock: nominal law t_acc ~ (v/r_c)^{np.polyfit(np.log(nomx[_m]), np.log(TT[_m]), 1)[0]:.2f} for 0 < z < 4; v/r_c for growth "

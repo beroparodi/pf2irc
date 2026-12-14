@@ -109,5 +109,5 @@ if __name__ == "__main__":
             z = zf(M, fcal) if M < 10**13.4 else 0.0
             M = 7.1e10*(v/60)**3*t_of_z(z)/t_of_z(0.64)
         report(f"  v = {v} km/s: M = {M:.1e} Msun, end at z = {z:.2f}")
-    report("(lensing_stacks_out.txt: fronts frozen at z_end with nothing beyond give chi2 = 31.8, 45.7, 63.3 for z_end = 0, 0.3, 0.6)")
+    report("(lensing_stacks_out.txt: fronts frozen at z_end with nothing beyond give chi2 = 32.1, 41.8, 50.6 for z_end = 0, 0.3, 0.6)")
     open("tacc_mass_out.txt", "w").write("\n".join(out) + "\n")

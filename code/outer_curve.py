@@ -10,6 +10,7 @@ CDM/SIDM: the NFW halo (Dutton & Maccio 2014 concentration) whose P18 fit (0.05-
 the SIDM core the curve is the NFW curve. Units: kpc, km/s.
 """
 import numpy as np
+from scipy.optimize import brentq
 import recipe
 from sidm_compare import nfw_from_V200, halo_p18, G
 
@@ -47,6 +48,28 @@ def ours_seed_lcdm(R, v, z_acc=0.6, later=LATER):
     ve, Rbe = ours_ended(R, v, z_acc); vc, Rb0 = ours_continuing(R, v)
     w = later/(Rb0/Rbe - 1)
     return np.sqrt((1 - w)*ve**2 + w*vc**2), Rbe
+
+# Surroundings (Sec. VII E): lensing stacks contain the matter around the lenses. For the LCDM halo we add the outer
+# term of Diemer & Kravtsov (2014), which describes the infalling matter and the neighbors of an average halo
+# (lensing_lcdm.py). For a like-for-like comparison our curve gets the same term: the matter halted by today (the seed
+# up to its front at z_acc, then the later matter as in ours_seed_lcdm, halted up to today's front R_b(0), nothing
+# halted beyond) plus rho_m b_e / [1/Delta_max + (r/5 R200m)^s_e], with R200m from the halted mass, b_e = 1,
+# s_e = 1.5, Delta_max = 1000, at z = 0. The infall beyond today's front, which ours_seed_lcdm takes from accretion at
+# the seed's energy, is then part of the outer term, as in DK14.
+H0_KPC, OM_S = 0.07, 0.3                                      # km/s/kpc
+RHO_M0 = OM_S*3*H0_KPC**2/(8*np.pi*G)                          # Msun/kpc^3
+BE_S, SE_S, DMAX_S = 1.0, 1.5, 1000.0
+_RG = np.geomspace(1e-2, 4000.0, 3000)
+
+def ours_surroundings(R, v, z_acc=0.6, later=LATER):
+    """Circular speed / v of the matter halted by today plus the surroundings of an average halo (DK14 outer term)."""
+    Rbe = front(v, z_acc); Rb0 = front(v, 0.0); w = later/(Rb0/Rbe - 1)
+    r = _RG
+    Mh = v**2/G*np.where(r <= Rbe, r, Rbe + w*(np.minimum(r, Rb0) - Rbe))
+    R200m = brentq(lambda x: np.interp(x, r, Mh) - 200*RHO_M0*4*np.pi/3*x**3, 1.0, 3000.0)
+    rho = RHO_M0*BE_S/(1/DMAX_S + (r/(5*R200m))**SE_S)
+    Mo = np.concatenate([[0.0], np.cumsum(0.5*(4*np.pi*r[1:]**2*rho[1:] + 4*np.pi*r[:-1]**2*rho[:-1])*np.diff(r))])
+    return np.sqrt(G*(np.interp(R, r, Mh) + np.interp(R, r, Mo))/R)/v, Rbe
 
 def nfw_curve(R, V200):
     rhos, rs, M200 = nfw_from_V200(V200, 0.0)

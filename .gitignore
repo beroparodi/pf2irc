@@ -1,0 +1,4 @@
+
+# covariance matrices of the lensing stacks (provided by T. Mistele); available from him on request
+code/lensing_data/covariance/*.csv
+__pycache__/

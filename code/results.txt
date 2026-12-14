@@ -68,7 +68,7 @@ Larger scales (Planck background, H_global = 67.4 km/s/Mpc):
   2E/(H0 R_bg)^2=+0.20: delta_0=-0.241  H_loc=70.4  (linear 70.3)
   2E/(H0 R_bg)^2=+0.40: delta_0=-0.399  H_loc=72.6  (linear 72.2)
   H_loc = 73.0 needs delta_0 = -0.430 (linear theory -0.471); f = Om^0.55 = 0.530
-Fig. 1: front with later accretion from beyond the seed: 121 kpc today (seed alone: 83.6 kpc)
+Fig. 1: front if seed-like infall continued beyond the seed: 121 kpc today (seed alone: 83.6 kpc)
 Three radii at z=2: R_b=34.1, R_ta=123.8, R_e=163.9 kpc; edge turnaround t=4.60 Gyr, R_ta=173.4
 Early compact cores (Lambda = 0 formulas):
   fiducial seed: delta_lin,0 = 2.07, sigma(M_tot) = 3.09, nu = 0.67
@@ -185,6 +185,8 @@ grown galaxies: NGC2915 v=81.6 rc=1.38 v/rc=59.3 -> z_acc=1.480 (t=4.25 Gyr), re
 clock reading DDO154: v/r_c = 25.8 +- 1.9; median spin z = 0.55 (measurement error alone 0.48-0.61); spins 16-84 % with the error 0.35-1.01; choices of Table II 0.12-1.12
 clock reading NGC2915: v/r_c = 59.3 +- 8.8; median spin z = 1.48 (measurement error alone 1.26-1.69); spins 16-84 % with the error 0.98-2.58; choices of Table II 0.61-2.59
 clock reading: under each choice of Table II, t_acc(DDO154)/t_acc(NGC2915) = 1.51-2.20
+Fig. 2, truncated isothermal sphere with the total central density: v/r_c = 15: z = 1.78; v/r_c = 20: z = 2.40; v/r_c = 28.7: z = 3.34; v/r_c = 40: z = 4.43; v/r_c = 60: z = 6.13; applied to the Burkert halos: z 16/50/84 % = 1.25/2.19/4.54
+Fig. 2, top axis: P18 V_max = 1.018 v at x = 5.50, v_c = V_max/2 at x = 0.609; Delta_V/2 = 285 (v/r_c)^2 (h = 0.7); median dwarf 2.35e+05
 clock: nominal law t_acc ~ (v/r_c)^-0.82 for 0 < z < 4; v/r_c for growth ending today 13.1 (choices of Table II 8.4-21.1); dwarfs below the nominal value: 4
 clock: local slopes (Sect. 6.4): z=6: dln y/dln t -0.01, lag +0.00, dln t/dln(v/r_c) -0.99; z=3: dln y/dln t -0.07, lag +0.01, dln t/dln(v/r_c) -0.94; z=2: dln y/dln t -0.15, lag +0.02, dln t/dln(v/r_c) -0.89; z=1: dln y/dln t -0.35, lag +0.07, dln t/dln(v/r_c) -0.78; z=0.64: dln y/dln t -0.46, lag +0.11, dln t/dln(v/r_c) -0.74; z=0.3: dln y/dln t -0.55, lag +0.19, dln t/dln(v/r_c) -0.74; z=0.0: dln y/dln t -0.56, lag +0.32, dln t/dln(v/r_c) -0.80
 growth with Lambda (Sect. 5.1): z=2: r_c ~ t^1.13, rho(0) ~ t^-2.25, cosmic mean ~ t^-2.06; z=1: r_c ~ t^1.28, rho(0) ~ t^-2.56, cosmic mean ~ t^-2.17; z=0.5: r_c ~ t^1.36, rho(0) ~ t^-2.72, cosmic mean ~ t^-2.37
